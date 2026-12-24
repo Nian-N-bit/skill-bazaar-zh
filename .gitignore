@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 本地草稿与临时文件
+*.log
+.tmp/
+drafts/
+
+# 注意：site/data.json 由 scripts/validate.py 生成，但需要提交进仓库
+# （GitHub Pages 直接读它），所以不要在这里忽略它。
