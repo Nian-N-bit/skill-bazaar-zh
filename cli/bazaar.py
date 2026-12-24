@@ -63,6 +63,76 @@ DISCLAIMER_CATEGORIES = {
     "finance": "金融类技能仅供研究学习，不构成投资建议；大师方法论类技能为公开方法蒸馏，未经本人授权。",
 }
 
+# ============================================================ 集市评级（1-5 星）
+# 不是用户评分：由公开元数据按固定规则算出，帮用户一眼分清全面/好用程度。
+# 依据：亲测 +9、原创 +3、中文原生 +7/部分中文 +4、安全形态（纯指令 +7、
+# 需联网 +3、含脚本 +2、需密钥 0、高风险行业 -3 且封顶 4 星）、许可证明确 +5
+# （限制性 +1、未明确 -6）、来源仓库 GitHub 星数分档（见下表，2026-12-25 核实，
+# 定期更新）、条目完整度（标签/简介覆盖）。总分分档：≥76 五星、≥68 四星、
+# ≥56 三星、≥44 二星、其余一星。skills.yaml 可写 rating: 1-5 人工覆盖。
+SOURCE_STARS = {  # 来源仓库 GitHub 星数，2026-12-25 经 GitHub API 核实
+    "CaseMark/skills": 58, "ComposioHQ/awesome-claude-skills": 82180,
+    "JackyST0/awesome-agent-skills": 683,
+    "PenglongHuang/chinese-novelist-skill": 6694,
+    "VoltAgent/awesome-agent-skills": 38538, "addyosmani/agent-skills": 126596,
+    "agentskillexchange/skills": 72, "alirezarezvani/claude-skills": 31609,
+    "anbeime/skill": 10734, "aniruddhaadak80/skills": 6,
+    "anthropics/skills": 211689, "github/awesome-copilot": 42400,
+    "google/skills": 27314, "laolaoshiren/claude-code-skills-zh": 949,
+    "lingfengQAQ/webnovel-writer": 8274,
+    "masonmosen/muse-video-prompt-skill": 1078, "mattpocock/skills": 356782,
+    "obra/superpowers": 343221, "openai/skills": 30761,
+    "patch-gg/pixelfx": 13975, "remotion-dev/skills": 10175,
+    "stephenturner/skill-deslop": 461, "swaylq/master-skill": 248,
+    "vercel-labs/agent-skills": 36322, "wshobson/agents": 44086,
+}
+
+
+def _source_points(repo: str, original: bool) -> int:
+    if original:
+        return 6  # 本仓原创：无外部星数背书，给中档
+    n = SOURCE_STARS.get(repo, 0)
+    for floor, pts in ((100000, 24), (30000, 20), (10000, 16), (3000, 12),
+                       (1000, 9), (300, 6), (50, 3)):
+        if n >= floor:
+            return pts
+    return 0
+
+
+def compute_rating(s: dict) -> int:
+    """按集市评级规则给归一化后的条目算 1-5 星（见 SOURCE_STARS 上方说明）。"""
+    v = 36
+    if s.get("tested"):
+        v += 9
+    if s.get("original"):
+        v += 3
+    v += {"native": 7, "partial": 4}.get(s.get("chinese_level"), 0)
+    v += {"prompt-only": 7, "needs-network": 3, "with-scripts": 2,
+          "needs-key": 0, "high-risk": -3}.get(s.get("safety"), 0)
+    lic = str(s.get("license") or "")
+    v += 5 if lic in ("MIT", "Apache-2.0", "CC0-1.0") else \
+        -6 if lic.lower() in ("unknown", "") else 1
+    v += _source_points(str(s.get("repo") or ""), bool(s.get("original")))
+    n = len(s.get("tags") or [])
+    v += 4 if n >= 4 else 2 if n == 3 else -3 if n <= 1 else 0
+    length = len(str(s.get("summary_zh") or ""))
+    v += 4 if length >= 30 else 2 if length >= 22 else -4 if length < 16 else 0
+    if s.get("notes_zh"):
+        v += 2
+    rating = 5 if v >= 76 else 4 if v >= 68 else 3 if v >= 56 else \
+        2 if v >= 44 else 1
+    if s.get("safety") == "high-risk":  # 医疗/法律/金融不给满星
+        rating = min(rating, 4)
+    return rating
+
+
+def rating_stars(rating) -> str:
+    try:
+        r = max(1, min(5, int(rating)))
+    except (TypeError, ValueError):
+        r = 3
+    return "★" * r + "☆" * (5 - r)
+
 
 # ============================================================ YAML 子集解析器
 # 支持本仓数据格式：块状映射/列表、行内列表 [a, b]、行内映射 {k: v}、
@@ -293,6 +363,12 @@ def normalize_skill(raw: dict) -> dict:
     for k, v in raw.items():
         if k not in s:
             s[k] = v
+    # 集市评级：yaml 写了合法 rating 就用人工值，否则按规则计算
+    try:
+        explicit = int(raw.get("rating"))
+    except (TypeError, ValueError):
+        explicit = 0
+    s["rating"] = explicit if 1 <= explicit <= 5 else compute_rating(s)
     return s
 
 
@@ -374,7 +450,7 @@ def badges(s: dict) -> str:
 def print_skill_line(s: dict, cats: list) -> None:
     head = f"{s['name_zh'] or s['name'] or s['id']}"
     meta = " · ".join(x for x in [category_name(cats, s["category"]), badges(s)] if x)
-    print(f"  {head}  [{meta}]")
+    print(f"  {rating_stars(s.get('rating'))} {s.get('rating', '')}星 {head}  [{meta}]")
     if s["summary_zh"]:
         summary = s["summary_zh"]
         print(f"    {summary[:72]}{'…' if len(summary) > 72 else ''}")
@@ -437,6 +513,8 @@ def cmd_list(args, root, skills, cats) -> int:
         rows = [s for s in rows if s["original"]]
     if args.chinese:
         rows = [s for s in rows if s["chinese"]]
+    if getattr(args, "min_rating", 0):
+        rows = [s for s in rows if s.get("rating", 0) >= args.min_rating]
     if not skills:
         print("集市里还没有条目：data/skills.yaml 不存在或为空，site/data.json 也未生成。")
         print("维护者可先补数据，再运行：python3 scripts/validate.py")
@@ -445,7 +523,8 @@ def cmd_list(args, root, skills, cats) -> int:
     print(f"技能集市 · {label}：共 {len(rows)} 条（全库 {len(skills)} 条）\n")
     order = {c["id"]: i for i, c in enumerate(cats)}
     rows = sorted(rows, key=lambda s: (order.get(s["category"], 99),
-                                       not s["tested"], s["name_zh"]))
+                                       -s.get("rating", 0), not s["tested"],
+                                       s["name_zh"]))
     shown = rows[: args.limit] if args.limit else rows
     current = None
     for s in shown:
@@ -475,7 +554,8 @@ def cmd_search(args, root, skills, cats) -> int:
     if not scored:
         print(f"没找到与「{' '.join(args.keywords)}」相关的技能。换个说法试试，或用 list 看全部分类。")
         return 0
-    scored.sort(key=lambda x: (-x[0], not x[1]["tested"], x[1]["name_zh"]))
+    scored.sort(key=lambda x: (-x[0], -x[1].get("rating", 0),
+                               not x[1]["tested"], x[1]["name_zh"]))
     print(f"搜索「{' '.join(args.keywords)}」：{len(scored)} 条\n")
     for _, s in scored[: args.limit or len(scored)]:
         print_skill_line(s, cats)
@@ -498,6 +578,8 @@ def cmd_info(args, root, skills, cats) -> int:
     rows = [
         ("id", s["id"]),
         ("分类", f"{category_name(cats, s['category'])}（{s['category']}）"),
+        ("集市评级", f"{rating_stars(s.get('rating'))} {s.get('rating', '')} 星"
+                     "（按亲测/中文/安全/来源/完整度规则计算，非用户评分）"),
         ("简介", s["summary_zh"]),
         ("标签", "、".join(s["tags"])),
         ("来源仓库", s["repo"] or "本仓原创"),
@@ -593,6 +675,8 @@ def main(argv=None) -> int:
     p.add_argument("--tested", action="store_true", help="只看亲测条目")
     p.add_argument("--original", action="store_true", help="只看原创条目")
     p.add_argument("--chinese", action="store_true", help="只看中文原生条目")
+    p.add_argument("--min-rating", type=int, choices=[1, 2, 3, 4, 5], default=0,
+                   help="只看集市评级不低于 N 星的条目")
     p.add_argument("--limit", type=int, default=0, help="最多显示 N 条（0=全部）")
     p.set_defaults(func=cmd_list)
 
