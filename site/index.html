@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>技能集市 skill-bazaar-zh · 中文 AI 技能库</title>
-<meta name="description" content="技能集市：系统化收录 GitHub 上各行各业的 AI Agent 技能，中文说明、亲测标记、安全分级，一条命令装好。">
+<meta name="description" content="技能集市：系统化收录 GitHub 上各行各业的 AI Agent 技能，中文说明、1-5星集市评级、亲测标记、安全分级，一条命令装好。">
 <style>
   :root{
     --paper:#f6efe1; --paper-2:#efe4cd; --card:#fffdf6;
@@ -124,6 +124,15 @@
   .badge.original{background:var(--red);border-color:var(--red);color:#fff8ec}
   .badge.chinese{color:var(--gold);border-color:var(--gold)}
   .badge.warn{color:var(--red-dark);border-color:var(--red)}
+  .rating{display:flex;align-items:center;gap:7px;line-height:1}
+  .rating .stars{font-size:17px;letter-spacing:2px;color:var(--gold)}
+  .rating .stars .off{color:var(--line)}
+  .rating .num{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink)}
+  .rating .lbl{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+  .rating.low .stars{color:var(--ink-3)}
+  .rating-note{font-size:13px;color:var(--ink-3);padding:0 0 14px}
+  .rating-note summary{cursor:pointer;color:var(--ink-2)}
+  .rating-note p{padding-top:6px;max-width:860px}
   .card h3{font-family:var(--serif);font-size:20px;line-height:1.35;letter-spacing:.02em}
   .card h3 a{color:var(--ink)}
   .card h3 a:hover{color:var(--red);text-decoration:none}
@@ -193,8 +202,8 @@
 <section class="hero wrap">
   <p class="kicker">各 行 各 业 · 中 文 逛</p>
   <h2>GitHub 上的 AI 技能，<br>逛明白了，<em>一条命令装好</em></h2>
-  <p class="sub">系统化收录各行各业的 Agent 技能：中文说明、安全分级、亲测标记。
-     看中哪件，复制安装命令即可；标「亲测」的是我们真装真用过的，标「原创」的是集市自家出品。</p>
+  <p class="sub">系统化收录各行各业的 Agent 技能：中文说明、<b>1–5 星集市评级</b>、安全分级、亲测标记。
+     星越多越全面好用，看中哪件复制安装命令即可；标「亲测」的是我们真装真用过的。</p>
   <div class="searchbox">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     <input id="q" type="search" placeholder="搜技能：试试「代码审查」「小说」「合同」「基金」…" autocomplete="off">
@@ -209,14 +218,30 @@
     <label class="toggle"><input type="checkbox" id="f-tested">只看亲测 ✓</label>
     <label class="toggle"><input type="checkbox" id="f-original">只看原创 ★</label>
     <label class="toggle"><input type="checkbox" id="f-chinese">中文原生</label>
+    <select id="f-rating" aria-label="按集市评级筛选">
+      <option value="0">全部星级</option>
+      <option value="5">★★★★★ 5 星</option>
+      <option value="4">★★★★☆ 4 星及以上</option>
+      <option value="3">★★★☆☆ 3 星及以上</option>
+    </select>
     <span class="spacer"></span>
     <span class="countline" id="countline"></span>
     <select id="sort" aria-label="排序">
-      <option value="recommend">推荐排序</option>
+      <option value="recommend">推荐（星级优先）</option>
+      <option value="rating">星级从高到低</option>
+      <option value="category">按行业分类</option>
       <option value="newest">最新收录</option>
       <option value="name">按中文名</option>
     </select>
   </div>
+  <details class="rating-note">
+    <summary>★ 集市评级怎么来的？</summary>
+    <p>1–5 星不是用户评分，是集市按公开信息算的参考分：亲测、中文程度、安全形态
+       （纯指令加分，需密钥/高风险行业扣分）、许可证是否明确、来源仓库的 GitHub
+       星数与条目完整度。5 星最全面好用，3 星是主流可用，1–2 星信息较少或来源较新，
+       装前多看一眼原仓库；医疗、法律、金融类封顶 4 星。规则写在仓库
+       <code>cli/bazaar.py</code> 的 <code>compute_rating</code>，可复核。</p>
+  </details>
 </section>
 
 <main class="wrap">
@@ -251,7 +276,7 @@ const FALLBACK_CATS = [
 
 const PAGE = 120;
 const state = { q:"", cat:"all", tested:false, original:false, chinese:false,
-                sort:"recommend", shown:PAGE };
+                minRating:0, sort:"recommend", shown:PAGE };
 let SKILLS = [], CATS = FALLBACK_CATS, catById = {};
 
 const $ = id => document.getElementById(id);
@@ -283,6 +308,15 @@ function safetyBadge(s){
   return `<span class="badge" title="${esc(v)}">安全说明</span>`;
 }
 
+function ratingHTML(s){
+  const r = Math.max(1, Math.min(5, parseInt(s.rating, 10) || 3));
+  const stars = "★".repeat(r) + `<span class="off">${"☆".repeat(5 - r)}</span>`;
+  const word = ["", "慎用", "一般", "主流可用", "优质", "全面好用"][r];
+  return `<div class="rating${r <= 2 ? " low" : ""}" title="集市评级 ${r} 星：按亲测/中文/安全/来源/完整度规则计算，非用户评分">
+    <span class="stars" aria-label="${r} 星">${stars}</span>
+    <span class="num">${r} 星</span><span class="lbl">${word} · 集市评级</span></div>`;
+}
+
 function cardHTML(s){
   const cat = catById[s.category];
   const cmd = installCmd(s);
@@ -301,6 +335,7 @@ function cardHTML(s){
     <div class="row1"><span class="cat">${cat ? esc(cat.icon + " " + cat.name_zh) : esc(s.category || "未分类")}</span>${badges}</div>
     <h3>${(s.url || (s.repo && s.repo.includes("/") ? "https://github.com/" + s.repo : "")) ? `<a href="${esc(s.url || "https://github.com/" + s.repo)}" target="_blank" rel="noopener">${esc(s.name_zh || s.name || s.id)}</a>` : esc(s.name_zh || s.name || s.id)}</h3>
     <div class="name">${esc(s.name || s.id)}</div>
+    ${ratingHTML(s)}
     <p class="summary">${esc(s.summary_zh || "（暂无中文简介）")}</p>
     ${tags ? `<div class="tags">${tags}</div>` : ""}
     <div class="meta">${src}${s.license ? `<span>许可证 ${esc(s.license)}</span>` : ""}${s.added ? `<span>收录 ${esc(s.added)}</span>` : ""}</div>
@@ -315,6 +350,7 @@ function filtered(){
     if (state.tested && !s.tested) return false;
     if (state.original && !s.original) return false;
     if (state.chinese && !(s.chinese === true || s.chinese === "native")) return false;
+    if (state.minRating && (parseInt(s.rating, 10) || 0) < state.minRating) return false;
     if (!q) return true;
     const cat = catById[s.category];
     const hay = [s.id,s.name,s.name_zh,s.summary_zh,s.repo,
@@ -322,13 +358,20 @@ function filtered(){
                 .join(" ").toLowerCase();
     return q.split(/\s+/).every(k => hay.includes(k));
   });
+  const byName = (a,b) =>
+    String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh");
   if (state.sort === "newest")
-    rows.sort((a,b) => String(b.added||"").localeCompare(String(a.added||"")));
+    rows.sort((a,b) => String(b.added||"").localeCompare(String(a.added||"")) ||
+                       (b.rating-a.rating));
   else if (state.sort === "name")
-    rows.sort((a,b) => String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh"));
-  else
-    rows.sort((a,b) => (b.tested-a.tested) || (b.original-a.original) ||
-                       String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh"));
+    rows.sort(byName);
+  else if (state.sort === "category")
+    rows.sort((a,b) => (CATS.findIndex(c=>c.id===a.category) -
+                        CATS.findIndex(c=>c.id===b.category)) ||
+                       (b.rating-a.rating) || byName(a,b));
+  else /* recommend / rating：星级优先，同星亲测与原创靠前 */
+    rows.sort((a,b) => (b.rating-a.rating) || (b.tested-a.tested) ||
+                       (b.original-a.original) || byName(a,b));
   return rows;
 }
 
@@ -363,11 +406,13 @@ function renderChips(){
 
 function renderStats(){
   const tested = SKILLS.filter(s=>s.tested).length;
-  const original = SKILLS.filter(s=>s.original).length;
+  const five = SKILLS.filter(s=>s.rating===5).length;
+  const fourUp = SKILLS.filter(s=>s.rating>=4).length;
   $("stats").innerHTML =
     `全库 <b>${SKILLS.length}</b> 条<span class="dot">·</span>` +
     `<b>${CATS.length}</b> 个行业分类<span class="dot">·</span>` +
-    `亲测 <b>${tested}</b> 条<span class="dot">·</span>原创 <b>${original}</b> 条`;
+    `★★★★★ <b>${five}</b> 条<span class="dot">·</span>` +
+    `4 星及以上 <b>${fourUp}</b> 条<span class="dot">·</span>亲测 <b>${tested}</b> 条`;
 }
 
 function syncURL(){
@@ -376,6 +421,7 @@ function syncURL(){
   if (state.cat !== "all") p.set("cat", state.cat);
   if (state.tested) p.set("tested","1");
   if (state.original) p.set("original","1");
+  if (state.minRating) p.set("rating", String(state.minRating));
   const qs = p.toString();
   history.replaceState(null,"", qs ? "?" + qs : location.pathname);
 }
@@ -426,6 +472,9 @@ $("chips").addEventListener("click", e => {
 for (const [id,key] of [["f-tested","tested"],["f-original","original"],["f-chinese","chinese"]])
   $(id).addEventListener("change", e => { state[key] = e.target.checked; state.shown = PAGE; render(); });
 $("sort").addEventListener("change", e => { state.sort = e.target.value; state.shown = PAGE; render(); });
+$("f-rating").addEventListener("change", e => {
+  state.minRating = parseInt(e.target.value, 10) || 0; state.shown = PAGE; render();
+});
 $("more-btn").addEventListener("click", () => { state.shown += PAGE; render(); });
 
 $("grid").addEventListener("click", async e => {
@@ -452,6 +501,10 @@ $("grid").addEventListener("click", async e => {
   if (p.get("cat")) state.cat = p.get("cat");
   if (p.get("tested")){ state.tested = true; $("f-tested").checked = true; }
   if (p.get("original")){ state.original = true; $("f-original").checked = true; }
+  if (p.get("rating")){
+    state.minRating = Math.max(0, Math.min(5, parseInt(p.get("rating"), 10) || 0));
+    $("f-rating").value = String(state.minRating);
+  }
 })();
 
 load();
