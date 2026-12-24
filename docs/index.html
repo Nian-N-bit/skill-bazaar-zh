@@ -262,7 +262,7 @@ function installCmd(s){
   if (s.install) return s.install;
   if (s.original) return "python3 cli/bazaar.py install " + (s.id || s.name);
   if (s.repo && s.repo.includes("/"))
-    return "npx skills add " + s.repo + (s.name ? " --skill " + s.name : "");
+    return "npx skills add " + s.repo + " --skill " + (s.name || s.id);
   return "";
 }
 
@@ -299,7 +299,7 @@ function cardHTML(s){
     : "<span>本仓原创</span>";
   return `<article class="card">
     <div class="row1"><span class="cat">${cat ? esc(cat.icon + " " + cat.name_zh) : esc(s.category || "未分类")}</span>${badges}</div>
-    <h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name_zh || s.name || s.id)}</a>` : esc(s.name_zh || s.name || s.id)}</h3>
+    <h3>${(s.url || (s.repo && s.repo.includes("/") ? "https://github.com/" + s.repo : "")) ? `<a href="${esc(s.url || "https://github.com/" + s.repo)}" target="_blank" rel="noopener">${esc(s.name_zh || s.name || s.id)}</a>` : esc(s.name_zh || s.name || s.id)}</h3>
     <div class="name">${esc(s.name || s.id)}</div>
     <p class="summary">${esc(s.summary_zh || "（暂无中文简介）")}</p>
     ${tags ? `<div class="tags">${tags}</div>` : ""}
