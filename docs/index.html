@@ -103,6 +103,13 @@
   }
   .countline{font-size:13.5px;color:var(--ink-3)}
   .countline b{color:var(--red);font-family:var(--serif);font-size:16px}
+  .clearbtn{
+    font-family:var(--sans);font-size:13px;cursor:pointer;color:var(--red);
+    background:transparent;border:1px solid var(--red);border-radius:999px;padding:3px 13px;
+  }
+  .clearbtn:hover{background:var(--red);color:#fff8ec}
+  .active-hint{font-size:13px;color:var(--gold)}
+  .empty .clearbtn{margin-top:16px;font-size:14.5px;padding:7px 22px}
 
   /* ---------- 卡片 ---------- */
   main{padding:8px 0 60px}
@@ -224,6 +231,8 @@
       <option value="4">★★★★☆ 4 星及以上</option>
       <option value="3">★★★☆☆ 3 星及以上</option>
     </select>
+    <span class="active-hint" id="active-hint" hidden></span>
+    <button type="button" class="clearbtn" id="clear-filters" hidden>清除全部筛选</button>
     <span class="spacer"></span>
     <span class="countline" id="countline"></span>
     <select id="sort" aria-label="排序">
@@ -274,7 +283,7 @@ const FALLBACK_CATS = [
   ["research","科研与学术","🔬"],["chinese-life","中文专属与生活","🌏"]
 ].map(([id,name_zh,icon]) => ({id,name_zh,icon,count:0}));
 
-const PAGE = 120;
+const PAGE = 280; /* 默认一页显示全库，不让用户以为条目没加载出来 */
 const state = { q:"", cat:"all", tested:false, original:false, chinese:false,
                 minRating:0, sort:"recommend", shown:PAGE };
 let SKILLS = [], CATS = FALLBACK_CATS, catById = {};
@@ -343,21 +352,91 @@ function cardHTML(s){
   </article>`;
 }
 
+/* 同义词扩展：用户口语词 → 条目里实际出现的词。只做加分匹配，不冒充条目内容。 */
+const SYNONYMS = {
+  "版本管理": ["版本","git","github","ci/cd"],
+  "版本控制": ["版本","git","github"],
+  "代码审查": ["代码审查","code review","审查"],
+  "写小说": ["小说","写作","网文"],
+  "合同": ["合同","法律","法务"],
+  "炒股": ["股票","投资","基金","金融"],
+  "基金": ["基金","投资","金融"],
+  "做视频": ["视频","短剧","剪辑","字幕"],
+  "画图": ["图片","图像","设计","插画"],
+  "表格": ["表格","excel","数据"],
+  "发邮件": ["邮件","email"],
+  "翻译": ["翻译","中英","本地化"],
+  "简历": ["简历","求职","面试"],
+  "面试": ["面试","求职","简历"],
+  "爬虫": ["爬取","抓取","数据采集","scrap"],
+  "自动化": ["自动化","流水线","工作流","ci/cd"],
+  "部署": ["部署","deploy","发布","上线"],
+  "测试": ["测试","test","质检"],
+  "客服": ["客服","客户","售后"],
+  "带货": ["电商","营销","销售","直播"],
+  "养生": ["健康","医疗","营养"],
+  "记账": ["财务","账","预算"],
+  "做游戏": ["游戏","game"],
+  "做网站": ["前端","web","网站","react"],
+  "数据分析": ["数据","分析","sql","报表"],
+};
+const norm = s => String(s ?? "").toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+
+/* 相关性打分：0 = 不命中。字段加权，名称/标签 > 简介 > 分类；
+   仓库只取仓库名部分参与匹配，避免 github/awesome-copilot 这类
+   来源仓库名让搜 git 时冒出一堆无关条目。 */
+function searchScore(s, rawQ){
+  const q = norm(rawQ);
+  if (!q) return 1;
+  const cat = catById[s.category];
+  const repoName = String(s.repo || "").split("/").pop();
+  const fields = [
+    [norm(s.name_zh), 10],
+    [norm((s.name || "") + " " + (s.id || "")), 8],
+    [norm((s.tags || []).join(" ")), 7],
+    [norm(s.summary_zh), 4],
+    [norm(cat ? cat.name_zh : ""), 3],
+    [norm(repoName), 2],
+  ];
+  const hit = term => {
+    const t = norm(term);
+    if (!t) return 0;
+    let best = 0;
+    for (const [text, w] of fields) if (text.includes(t)) best = Math.max(best, w);
+    return best;
+  };
+  let score = hit(q) * 3;                       /* 整词命中最优先 */
+  for (const token of q.split(" "))              /* 分词逐个命中 */
+    if (token && token !== q) score += hit(token);
+  for (const [key, terms] of Object.entries(SYNONYMS))  /* 同义词扩展 */
+    if (q.includes(key))
+      for (const t of terms) score += hit(t);
+  if (!score && /^[一-鿿]{3,}$/.test(q)){        /* 中文长词兜底：双字片段 */
+    let grams = 0;
+    for (let i = 0; i < q.length - 1; i++)
+      if (hit(q.slice(i, i + 2))) grams++;
+    if (grams >= 2) score = grams;               /* 至少命中两个片段才算数 */
+  }
+  return score;
+}
+
 function filtered(){
-  const q = state.q.trim().toLowerCase();
+  const q = state.q.trim();
   let rows = SKILLS.filter(s => {
     if (state.cat !== "all" && s.category !== state.cat) return false;
     if (state.tested && !s.tested) return false;
     if (state.original && !s.original) return false;
     if (state.chinese && !(s.chinese === true || s.chinese === "native")) return false;
     if (state.minRating && (parseInt(s.rating, 10) || 0) < state.minRating) return false;
-    if (!q) return true;
-    const cat = catById[s.category];
-    const hay = [s.id,s.name,s.name_zh,s.summary_zh,s.repo,
-                 cat ? cat.name_zh : "", (s.tags||[]).join(" ")]
-                .join(" ").toLowerCase();
-    return q.split(/\s+/).every(k => hay.includes(k));
+    return true;
   });
+  if (q){
+    rows = rows.map(s => [searchScore(s, q), s])
+               .filter(([score]) => score > 0)
+               .sort((a, b) => b[0] - a[0] || (b[1].rating - a[1].rating))
+               .map(([, s]) => s);
+    if (state.sort === "recommend") return rows;  /* 搜索时相关性优先 */
+  }
   const byName = (a,b) =>
     String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh");
   if (state.sort === "newest")
@@ -375,19 +454,49 @@ function filtered(){
   return rows;
 }
 
+function activeFilters(){
+  const list = [];
+  if (state.q.trim()) list.push(`搜索「${state.q.trim()}」`);
+  if (state.cat !== "all" && catById[state.cat]) list.push(catById[state.cat].name_zh);
+  if (state.tested) list.push("只看亲测");
+  if (state.original) list.push("只看原创");
+  if (state.chinese) list.push("中文原生");
+  if (state.minRating) list.push(`${state.minRating} 星及以上`);
+  return list;
+}
+
+function clearAllFilters(){
+  state.q = ""; state.cat = "all";
+  state.tested = state.original = state.chinese = false;
+  state.minRating = 0; state.shown = PAGE;
+  $("q").value = "";
+  $("f-tested").checked = $("f-original").checked = $("f-chinese").checked = false;
+  $("f-rating").value = "0";
+  renderChips(); render();
+}
+
 function render(){
   const rows = filtered();
   const visible = rows.slice(0, state.shown);
   $("grid").innerHTML = visible.map(cardHTML).join("");
   $("countline").innerHTML = SKILLS.length
-    ? `当前显示 <b>${rows.length}</b> / 全库 ${SKILLS.length} 条` : "";
+    ? `当前显示 <b>${visible.length}</b> / 符合 ${rows.length} / 全库 ${SKILLS.length} 条` : "";
+  const active = activeFilters();
+  $("clear-filters").hidden = !active.length;
+  const hint = $("active-hint");
+  hint.hidden = active.length < 2;
+  if (active.length >= 2)
+    hint.textContent = `已叠加 ${active.length} 个条件：${active.join(" + ")}`;
   $("more").hidden = rows.length <= state.shown;
   const empty = $("empty");
   if (SKILLS.length && !rows.length){
     empty.hidden = false;
     empty.innerHTML = `<p class="big">这个摊位暂时没货</p>
-      <p>没有符合当前条件的技能。换个关键词，或清掉筛选再逛逛；
-         也欢迎到 GitHub <a href="https://github.com/Nian-N-bit/skill-bazaar-zh/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿收录</a>。</p>`;
+      <p>没有符合当前条件（${esc(active.join(" + ") || "无")}）的技能。换个关键词，
+         或一键清除全部筛选回到全库 ${SKILLS.length} 条；
+         也欢迎到 GitHub <a href="https://github.com/Nian-N-bit/skill-bazaar-zh/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿收录</a>。</p>
+      <button type="button" class="clearbtn" id="empty-clear">清除全部筛选，显示全部 ${SKILLS.length} 条</button>`;
+    $("empty-clear").addEventListener("click", clearAllFilters);
   } else if (!SKILLS.length){
     empty.hidden = false; /* 内容由 load() 的无数据提示填充 */
   } else empty.hidden = true;
@@ -421,6 +530,7 @@ function syncURL(){
   if (state.cat !== "all") p.set("cat", state.cat);
   if (state.tested) p.set("tested","1");
   if (state.original) p.set("original","1");
+  if (state.chinese) p.set("chinese","1");
   if (state.minRating) p.set("rating", String(state.minRating));
   const qs = p.toString();
   history.replaceState(null,"", qs ? "?" + qs : location.pathname);
@@ -447,6 +557,8 @@ async function load(){
     $("empty").innerHTML = noDataHTML("没能读到技能数据（data.json 不存在或格式有误）。");
   }
   catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+  if (state.cat !== "all" && !catById[state.cat]) state.cat = "all"; /* URL 里的无效分类不让页面变空 */
+  if (![0,3,4,5].includes(state.minRating)){ state.minRating = 0; $("f-rating").value = "0"; }
   if (!SKILLS.length && !$("empty").innerHTML)
     $("empty").innerHTML = noDataHTML("数据文件已就位，但里面还没有条目——第一批技能正在上架。");
   renderStats(); renderChips(); render();
@@ -456,8 +568,15 @@ async function load(){
 let debounce;
 $("q").addEventListener("input", e => {
   clearTimeout(debounce);
-  debounce = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; render(); }, 160);
+  debounce = setTimeout(() => {
+    state.q = e.target.value; state.shown = PAGE;
+    /* 搜索一律全库搜：输入关键词自动切回「全部摊位」，
+       不让之前选的分类把结果无声叠加成 0 条 */
+    if (state.q.trim() && state.cat !== "all"){ state.cat = "all"; renderChips(); }
+    render();
+  }, 160);
 });
+$("clear-filters").addEventListener("click", clearAllFilters);
 document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
     e.preventDefault(); $("q").focus();
@@ -467,6 +586,9 @@ $("chips").addEventListener("click", e => {
   const btn = e.target.closest("[data-cat]");
   if (!btn) return;
   state.cat = btn.dataset.cat; state.shown = PAGE;
+  /* 点具体分类 = 按分类逛，清掉搜索词，避免搜索×分类叠加成 0 条；
+     点「全部摊位」保留搜索（搜索本就是全库） */
+  if (state.cat !== "all" && state.q){ state.q = ""; $("q").value = ""; }
   renderChips(); render();
 });
 for (const [id,key] of [["f-tested","tested"],["f-original","original"],["f-chinese","chinese"]])
@@ -479,7 +601,11 @@ $("more-btn").addEventListener("click", () => { state.shown += PAGE; render(); }
 
 $("grid").addEventListener("click", async e => {
   const tag = e.target.closest("[data-tag]");
-  if (tag){ state.q = tag.dataset.tag; $("q").value = state.q; state.shown = PAGE; render(); return; }
+  if (tag){
+    state.q = tag.dataset.tag; $("q").value = state.q; state.shown = PAGE;
+    if (state.cat !== "all"){ state.cat = "all"; renderChips(); }
+    render(); return;
+  }
   const btn = e.target.closest(".copybtn");
   if (!btn) return;
   const cmd = btn.dataset.cmd;
@@ -498,9 +624,11 @@ $("grid").addEventListener("click", async e => {
 (function initFromURL(){
   const p = new URLSearchParams(location.search);
   if (p.get("q")){ state.q = p.get("q"); $("q").value = state.q; }
-  if (p.get("cat")) state.cat = p.get("cat");
+  /* 分享链接里 q 与 cat 同时存在时搜索优先、全库搜，避免一打开就是 0 条 */
+  if (p.get("cat") && !state.q) state.cat = p.get("cat");
   if (p.get("tested")){ state.tested = true; $("f-tested").checked = true; }
   if (p.get("original")){ state.original = true; $("f-original").checked = true; }
+  if (p.get("chinese")){ state.chinese = true; $("f-chinese").checked = true; }
   if (p.get("rating")){
     state.minRating = Math.max(0, Math.min(5, parseInt(p.get("rating"), 10) || 0));
     $("f-rating").value = String(state.minRating);
