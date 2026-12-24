@@ -23,10 +23,12 @@ GitHub 上每天都有新的 AI Agent 技能冒出来，但它们散落在英文
 - 🗂️ **各行各业，20 个行业分类**——从软件开发到医疗、法律、电商、教育、游戏制作，
   按职业找技能，不用在英文列表里大海捞针；
 - 🇨🇳 **每条都有中文说明**——一句话说清做什么、给谁用，中文原生技能单独标记；
+- ⭐ **1–5 星集市评级**——按亲测、中文、安全形态、许可证、来源仓库星数与完整度
+  规则计算（非用户评分，规则公开可复核），星越多越全面好用；医疗/法律/金融封顶 4 星；
 - ✓ **亲测不注水**——标「亲测」的条目是我们真装真用过的；没测过的如实标「未亲测」；
 - 🛡️ **安全分级**——纯指令 / 含脚本 / 需联网 / 需密钥，一眼看清再决定装不装；
-- ⚡ **一条命令安装**——网站复制即装，或用本仓中文 CLI 搜、看、装；
-- ★ **原创招牌**——集市自家出品的投资大师技能包与创作工程技能，MIT 开源，拿走就能用。
+- ⚡ **一条命令安装**——网站复制即装，或用本仓中文 CLI 搜、看、装（CLI 也带星级，
+  可 `list --min-rating 4` 只看好技能）。
 
 > 我们只做索引与中文说明，不搬运他人代码；每条保留原仓库链接与许可证。
 > 对外不承诺「全部」——承诺的是**系统化收录、持续扩充、亲测把关**。
@@ -66,46 +68,36 @@ python3 cli/bazaar.py install 巴菲特             # 原创技能直接复制�
 
 ## 精选推荐
 
-<!-- 精选区由维护者挑选 + 脚本校验；全量条目见网站搜索与 data/skills.yaml。
-     后续计划：validate.py 扩展生成本节的亲测榜单，避免手工维护过期。 -->
+先看星级：[网站选「4 星及以上」](https://Nian-N-bit.github.io/skill-bazaar-zh/?rating=4)
+或运行 `python3 cli/bazaar.py list --min-rating 4`，再按行业摊位挑。
+亲测条目在[网站](https://Nian-N-bit.github.io/skill-bazaar-zh/?tested=1)勾选「只看亲测」即可；
+用过好技能欢迎按[投稿指南](CONTRIBUTING.md)推荐，并注明你的亲测场景。
 
-### ★ 原创大师包（本仓 `skills/`，MIT）
+集市也有 19 条原创技能（本仓 `skills/`，MIT）：15 位投资大师方法论蒸馏
+（股票五大师、基金五将、市场分析部，带检查清单与否决条件，**公开方法蒸馏、
+未经本人授权、不构成投资建议**）与 4 条创作工程技能。它们只是 280 条中的一小部分，
+和全库一起按同一套规则评级，不单独占版面。
 
-把公开的投资方法论蒸馏成可执行的 Agent 技能——不是名人语录集，而是带检查清单、
-否决条件与仓位纪律的「员工」。**均为公开方法蒸馏，未经本人授权，不构成投资建议。**
+<details>
+<summary>展开 19 条原创技能名单</summary>
 
-| 岗位 | 技能 | 一句话 |
-|---|---|---|
-| 股票五大师 | 西蒙斯 · 量化纪律官 `simons_quant` | 信号驱动、机械止盈止损、仓位纪律 |
-| | 德鲁肯米勒 · 趋势进攻官 `druckenmiller_trend` | 宏观趋势与板块轮动，逻辑证伪即走 |
-| | 巴菲特 · 价值压舱官 `buffett_value` | 优质公司与宽基压舱，现金即弹药，带否决权 |
-| | 林奇 · 机会发现官 `lynch_discovery` | 从日常观察挖机会，小仓试错、让赢家跑 |
-| | 段永平 · 风控与常识官 `duan_common_sense` | 不懂不投，常识终审，红线全局否决 |
-| 基金五将 | 格里芬 · 多策略风控官 `griffin_multistrat` | 多策略分散、回撤限额、砍亏损策略 |
-| | 泰珀 · 逆向抄底官 `tepper_contrarian` | 恐慌错杀时分批逆向买入 |
-| | 梁文锋 · AI 量化官 `liang_quantai` | 多因子信号与组合优化、波动控制 |
-| | 冯柳 · 弱者赔率官 `fengliu_weak` | 承认信息劣势，只在预期极低时出手 |
-| | 朱少醒 · 长跑复利官 `zhu_longrun` | 优质核心长期持有、定期定投 |
-| 市场分析部 | 马克斯 · 周期与情绪钟摆 `marks_cycle` | 周期定位、第二层次思维 |
-| | 德鲁肯米勒 · 宏观版 `druckenmiller_macro` | 流动性、利率与板块轮动报告 |
-| | 伯里 · 逆向基本面 `burry_contrarian` | 定价错误、资产负债表与激励分析 |
-| | 达摩达兰 · 估值 `damodaran_valuation` | DCF、相对估值与隐含预期 |
-| | 墨菲 · 技术分析 `murphy_technical` | 趋势、支撑阻力、动量与跨市场 |
+- 股票五大师：`simons_quant` 西蒙斯量化纪律 · `druckenmiller_trend` 德鲁肯米勒趋势进攻 ·
+  `buffett_value` 巴菲特价值压舱 · `lynch_discovery` 林奇机会发现 · `duan_common_sense` 段永平常识风控
+- 基金五将：`griffin_multistrat` 格里芬多策略 · `tepper_contrarian` 泰珀逆向抄底 ·
+  `liang_quantai` 梁文锋 AI 量化 · `fengliu_weak` 冯柳弱者赔率 · `zhu_longrun` 朱少醒长跑复利
+- 市场分析部：`marks_cycle` 马克斯周期 · `druckenmiller_macro` 德鲁肯米勒宏观 ·
+  `burry_contrarian` 伯里逆向基本面 · `damodaran_valuation` 达摩达兰估值 · `murphy_technical` 墨菲技术分析
+- 创作工程：`creative_iteration_diagnosis` 创意被否先定位失败轴 ·
+  `document_claim_verification` 对照原文核验文档 · `mobile_web_game_landscape` 手机横屏网页游戏 ·
+  `platform_game_benchmarking` 做游戏先对标平台热门
 
-另有创作与工程原创技能：`creative_iteration_diagnosis`（创意稿被否时先定位失败轴再改）、
-`document_claim_verification`（对照原文核验文档结论）、`mobile_web_game_landscape`（手机横屏
-网页游戏方案）、`platform_game_benchmarking`（做游戏前先对标平台热门作品）。
-
-### ✓ 亲测精选（第三方）
-
-亲测条目持续上架中：在[网站](https://Nian-N-bit.github.io/skill-bazaar-zh/?tested=1)勾选「只看亲测」，
-或运行 `python3 cli/bazaar.py list --tested`。用过好技能欢迎按
-[投稿指南](CONTRIBUTING.md)推荐，并注明你的亲测场景。
+</details>
 
 ## 网站与 CLI
 
 **网站**（`site/`，纯静态、零依赖，GitHub Pages 直接部署）：
-中文搜索、20 分类筛选、亲测/原创/中文原生过滤、卡片一键复制安装命令。
+中文搜索、20 分类筛选、⭐ 星级筛选（5 星 / 4 星及以上 / 3 星及以上）与星级排序、
+亲测/原创/中文原生过滤、卡片醒目显示集市评级与一键复制安装命令。
 本地预览：
 
 ```bash
@@ -116,7 +108,7 @@ python3 -m http.server -d site 8000  # 打开 http://localhost:8000
 **CLI**（`cli/bazaar.py`，Python 标准库零依赖）：
 
 ```bash
-python3 cli/bazaar.py list [--category 分类id] [--tested] [--original] [--chinese]
+python3 cli/bazaar.py list [--category 分类id] [--tested] [--original] [--chinese] [--min-rating 4]
 python3 cli/bazaar.py search <关键词...>        # 中文名/简介/标签/来源都能搜
 python3 cli/bazaar.py info <id或中文名>          # 详情 + 安全提示
 python3 cli/bazaar.py install <id或中文名> [--target claude|agents] [--run] [--force]
