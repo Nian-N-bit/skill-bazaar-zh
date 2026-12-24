@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能集市 skill-bazaar-zh · 中文 AI 技能库</title>
+<meta name="description" content="技能集市：系统化收录 GitHub 上各行各业的 AI Agent 技能，中文说明、亲测标记、安全分级，一条命令装好。">
+<style>
+  :root{
+    --paper:#f6efe1; --paper-2:#efe4cd; --card:#fffdf6;
+    --ink:#28231b; --ink-2:#5d5546; --ink-3:#8a7f6a;
+    --red:#b23a24; --red-dark:#8f2c1a; --olive:#5c6e3c; --gold:#9a6f24;
+    --line:#ddcfb2; --line-soft:#e8dcC4; --code-bg:#2b2620; --code-ink:#f0e6d2;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#1e1a15; --paper-2:#262019; --card:#2a241b;
+      --ink:#ede3cf; --ink-2:#c2b49a; --ink-3:#93866e;
+      --red:#d95f43; --red-dark:#e07a5f; --olive:#a3b978; --gold:#d3a654;
+      --line:#453a2a; --line-soft:#3a3122; --code-bg:#171310; --code-ink:#ecdfc6;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.65; font-size:16px;
+    background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- 顶栏 ---------- */
+  header{border-bottom:3px double var(--line);background:var(--paper)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:16px 0 14px}
+  .seal{
+    width:44px;height:44px;flex:none;background:var(--red);color:#fff8ec;
+    font-family:var(--serif);font-size:26px;font-weight:700;line-height:44px;
+    text-align:center;border-radius:5px;box-shadow:inset 0 0 0 2px rgba(255,248,236,.55);
+    transform:rotate(-2deg);
+  }
+  .brand h1{font-family:var(--serif);font-size:25px;letter-spacing:.14em;line-height:1.2}
+  .brand p{font-size:11px;letter-spacing:.32em;color:var(--ink-3);text-transform:uppercase}
+  .topnav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  .topnav a{color:var(--ink-2)}
+  .topnav a:hover{color:var(--red)}
+
+  /* ---------- 头图区 ---------- */
+  .hero{padding:52px 0 30px;text-align:center}
+  .hero .kicker{font-size:13px;letter-spacing:.5em;color:var(--red);margin-bottom:14px}
+  .hero h2{
+    font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.4vw,50px);
+    line-height:1.28;letter-spacing:.03em;
+  }
+  .hero h2 em{font-style:normal;color:var(--red)}
+  .hero .sub{margin:16px auto 0;max-width:660px;color:var(--ink-2);font-size:15.5px}
+  .searchbox{
+    margin:30px auto 0;max-width:680px;display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1.5px solid var(--ink);border-radius:4px;
+    padding:6px 6px 6px 18px;box-shadow:4px 4px 0 var(--paper-2);
+  }
+  .searchbox svg{flex:none;color:var(--ink-3)}
+  .searchbox input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+    font-size:16.5px;font-family:var(--sans);padding:9px 0;
+  }
+  .searchbox input::placeholder{color:var(--ink-3)}
+  .searchbox kbd{
+    font-family:var(--mono);font-size:12px;color:var(--ink-3);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 7px;
+  }
+  .stats{margin-top:20px;font-size:14px;color:var(--ink-2)}
+  .stats b{font-family:var(--serif);font-size:19px;color:var(--ink);padding:0 2px}
+  .stats .dot{color:var(--line);padding:0 8px}
+
+  /* ---------- 筛选 ---------- */
+  .filters{padding:10px 0 4px;border-top:1px dashed var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 6px}
+  .chip{
+    font-family:var(--sans);font-size:13.5px;cursor:pointer;color:var(--ink-2);
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:4px 13px;transition:all .15s;
+  }
+  .chip .n{font-size:11.5px;color:var(--ink-3);margin-left:5px}
+  .chip:hover{border-color:var(--ink-3);color:var(--ink)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chip.on .n{color:var(--paper-2)}
+  .chip.zero{opacity:.45}
+  .filter-row{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 0 16px;
+  }
+  .toggle{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2);cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--red);width:16px;height:16px;cursor:pointer}
+  .filter-row .spacer{flex:1}
+  .filter-row select{
+    font-family:var(--sans);font-size:13.5px;color:var(--ink-2);cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:4px;padding:4px 8px;
+  }
+  .countline{font-size:13.5px;color:var(--ink-3)}
+  .countline b{color:var(--red);font-family:var(--serif);font-size:16px}
+
+  /* ---------- 卡片 ---------- */
+  main{padding:8px 0 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  @media (max-width:400px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px;
+    transition:border-color .15s,transform .15s;
+  }
+  .card:hover{border-color:var(--ink-3);transform:translateY(-2px)}
+  .card .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .cat{font-size:12.5px;letter-spacing:.08em;color:var(--red);font-weight:600}
+  .badge{
+    font-size:11.5px;line-height:1;padding:3px 8px;border-radius:3px;
+    border:1px solid var(--line);color:var(--ink-2);letter-spacing:.05em;
+  }
+  .badge.tested{color:var(--olive);border-color:var(--olive)}
+  .badge.original{background:var(--red);border-color:var(--red);color:#fff8ec}
+  .badge.chinese{color:var(--gold);border-color:var(--gold)}
+  .badge.warn{color:var(--red-dark);border-color:var(--red)}
+  .card h3{font-family:var(--serif);font-size:20px;line-height:1.35;letter-spacing:.02em}
+  .card h3 a{color:var(--ink)}
+  .card h3 a:hover{color:var(--red);text-decoration:none}
+  .card .name{font-family:var(--mono);font-size:12px;color:var(--ink-3);word-break:break-all}
+  .card .summary{
+    font-size:14.5px;color:var(--ink-2);flex:1;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card .tags{font-size:12.5px;color:var(--ink-3)}
+  .card .tags span{margin-right:10px;cursor:pointer}
+  .card .tags span:hover{color:var(--red)}
+  .card .meta{
+    display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-3);
+    border-top:1px dashed var(--line);padding-top:10px;
+  }
+  .card .meta .src{font-family:var(--mono);font-size:12px;word-break:break-all}
+  .install{display:flex;gap:8px;align-items:stretch}
+  .install code{
+    flex:1;min-width:0;background:var(--code-bg);color:var(--code-ink);
+    font-family:var(--mono);font-size:12px;line-height:1.5;border-radius:4px;
+    padding:8px 11px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  }
+  .install code::-webkit-scrollbar{display:none}
+  .copybtn{
+    flex:none;font-family:var(--sans);font-size:13px;cursor:pointer;
+    background:transparent;color:var(--red);border:1px solid var(--red);
+    border-radius:4px;padding:0 14px;transition:all .15s;
+  }
+  .copybtn:hover{background:var(--red);color:#fff8ec}
+  .copybtn.done{background:var(--olive);border-color:var(--olive);color:#fff}
+
+  /* ---------- 空状态 / 更多 / 页脚 ---------- */
+  .empty{
+    text-align:center;padding:64px 20px;border:1px dashed var(--line);
+    border-radius:6px;background:var(--card);color:var(--ink-2);
+  }
+  .empty .big{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:10px}
+  .empty code{font-family:var(--mono);font-size:13px;background:var(--paper-2);padding:2px 8px;border-radius:3px}
+  .more{text-align:center;padding:30px 0 0}
+  .more button{
+    font-family:var(--serif);font-size:15px;letter-spacing:.2em;cursor:pointer;
+    background:transparent;color:var(--ink);border:1px solid var(--ink);
+    border-radius:4px;padding:10px 34px 10px 40px;transition:all .15s;
+  }
+  .more button:hover{background:var(--ink);color:var(--paper)}
+  footer{border-top:3px double var(--line);padding:30px 0 44px;font-size:13px;color:var(--ink-3)}
+  footer .cols{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+  footer p{max-width:720px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div class="seal" aria-hidden="true">集</div>
+    <div class="brand">
+      <h1>技能集市</h1>
+      <p>Skill Bazaar · ZH</p>
+    </div>
+    <nav class="topnav">
+      <a href="https://github.com/Nian-N-bit/skill-bazaar-zh" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/Nian-N-bit/skill-bazaar-zh/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿收录</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <p class="kicker">各 行 各 业 · 中 文 逛</p>
+  <h2>GitHub 上的 AI 技能，<br>逛明白了，<em>一条命令装好</em></h2>
+  <p class="sub">系统化收录各行各业的 Agent 技能：中文说明、安全分级、亲测标记。
+     看中哪件，复制安装命令即可；标「亲测」的是我们真装真用过的，标「原创」的是集市自家出品。</p>
+  <div class="searchbox">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="q" type="search" placeholder="搜技能：试试「代码审查」「小说」「合同」「基金」…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <p class="stats" id="stats">正在开市，稍等片刻…</p>
+</section>
+
+<section class="filters wrap" aria-label="筛选">
+  <div class="chips" id="chips"></div>
+  <div class="filter-row">
+    <label class="toggle"><input type="checkbox" id="f-tested">只看亲测 ✓</label>
+    <label class="toggle"><input type="checkbox" id="f-original">只看原创 ★</label>
+    <label class="toggle"><input type="checkbox" id="f-chinese">中文原生</label>
+    <span class="spacer"></span>
+    <span class="countline" id="countline"></span>
+    <select id="sort" aria-label="排序">
+      <option value="recommend">推荐排序</option>
+      <option value="newest">最新收录</option>
+      <option value="name">按中文名</option>
+    </select>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+  <div class="more" id="more" hidden><button id="more-btn" type="button">再逛逛 · 加载更多</button></div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <p>技能集市只做索引与中文说明，技能版权归原作者所有，安装前请查看原仓库的许可证与脚本。
+       医疗、法律、金融类技能仅供信息整理与研究学习，不构成诊断、法律意见或投资建议；
+       大师方法论类原创技能为公开方法蒸馏，未经本人授权。</p>
+    <p><a href="https://github.com/Nian-N-bit/skill-bazaar-zh" target="_blank" rel="noopener">GitHub</a> ·
+       <a href="https://github.com/Nian-N-bit/skill-bazaar-zh/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿</a><br>
+       技能集市 skill-bazaar-zh · MIT</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* 分类兜底表：data.json 里有 categories 时以数据为准 */
+const FALLBACK_CATS = [
+  ["dev","软件开发","💻"],["ai-agent","AI 与 Agent 工程","🤖"],["data","数据与分析","📊"],
+  ["devops","DevOps 与云","🛠️"],["security","安全与合规技术","🔐"],["design","设计与创意","🎨"],
+  ["writing","写作与出版","✍️"],["media","自媒体与运营","📱"],["video","视频与短剧","🎬"],
+  ["game","游戏制作","🎮"],["finance","金融与投资","💰"],["business","商业与创业","🏢"],
+  ["marketing","营销与销售","📣"],["ecommerce","电商与零售","🛒"],["office","办公与文档","🧰"],
+  ["education","教育与学习","🎓"],["medical","医疗与健康","🏥"],["legal","法律与合规","⚖️"],
+  ["research","科研与学术","🔬"],["chinese-life","中文专属与生活","🌏"]
+].map(([id,name_zh,icon]) => ({id,name_zh,icon,count:0}));
+
+const PAGE = 120;
+const state = { q:"", cat:"all", tested:false, original:false, chinese:false,
+                sort:"recommend", shown:PAGE };
+let SKILLS = [], CATS = FALLBACK_CATS, catById = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function installCmd(s){
+  if (s.install) return s.install;
+  if (s.original) return "python3 cli/bazaar.py install " + (s.id || s.name);
+  if (s.repo && s.repo.includes("/"))
+    return "npx skills add " + s.repo + (s.name ? " --skill " + s.name : "");
+  return "";
+}
+
+function safetyBadge(s){
+  const v = String(s.safety || "").trim();
+  if (!v) return "";
+  const low = v.toLowerCase();
+  const map = [
+    [/script|脚本|exec|shell/, "含脚本", "warn"],
+    [/key|密钥|token|api/, "需密钥", "warn"],
+    [/network|联网/, "需联网", ""],
+    [/caution|high-risk|高风险|危险|warning/, "高风险行业", "warn"],
+    [/safe|prompt-only|纯指令|instruction/, "纯指令", ""],
+  ];
+  for (const [re,label,cls] of map)
+    if (re.test(low)) return `<span class="badge ${cls}" title="安全标记：${esc(v)}">${label}</span>`;
+  if (v.length <= 8) return `<span class="badge">${esc(v)}</span>`;
+  return `<span class="badge" title="${esc(v)}">安全说明</span>`;
+}
+
+function cardHTML(s){
+  const cat = catById[s.category];
+  const cmd = installCmd(s);
+  const badges = [
+    s.original ? '<span class="badge original">★ 原创</span>' : "",
+    s.tested ? '<span class="badge tested">✓ 亲测</span>' : "",
+    (s.chinese === true || s.chinese === "native") ? '<span class="badge chinese">中文原生</span>' : (s.chinese === "partial" ? '<span class="badge chinese">部分中文</span>' : ""),
+    safetyBadge(s),
+  ].join("");
+  const tags = (s.tags || []).map(t =>
+    `<span data-tag="${esc(t)}" title="按此标签搜索">#${esc(t)}</span>`).join("");
+  const src = s.repo
+    ? `<span class="src">${esc(s.repo)}</span>`
+    : "<span>本仓原创</span>";
+  return `<article class="card">
+    <div class="row1"><span class="cat">${cat ? esc(cat.icon + " " + cat.name_zh) : esc(s.category || "未分类")}</span>${badges}</div>
+    <h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name_zh || s.name || s.id)}</a>` : esc(s.name_zh || s.name || s.id)}</h3>
+    <div class="name">${esc(s.name || s.id)}</div>
+    <p class="summary">${esc(s.summary_zh || "（暂无中文简介）")}</p>
+    ${tags ? `<div class="tags">${tags}</div>` : ""}
+    <div class="meta">${src}${s.license ? `<span>许可证 ${esc(s.license)}</span>` : ""}${s.added ? `<span>收录 ${esc(s.added)}</span>` : ""}</div>
+    ${cmd ? `<div class="install"><code title="${esc(cmd)}">${esc(cmd)}</code><button class="copybtn" type="button" data-cmd="${esc(cmd)}">复制安装</button></div>` : ""}
+  </article>`;
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  let rows = SKILLS.filter(s => {
+    if (state.cat !== "all" && s.category !== state.cat) return false;
+    if (state.tested && !s.tested) return false;
+    if (state.original && !s.original) return false;
+    if (state.chinese && !(s.chinese === true || s.chinese === "native")) return false;
+    if (!q) return true;
+    const cat = catById[s.category];
+    const hay = [s.id,s.name,s.name_zh,s.summary_zh,s.repo,
+                 cat ? cat.name_zh : "", (s.tags||[]).join(" ")]
+                .join(" ").toLowerCase();
+    return q.split(/\s+/).every(k => hay.includes(k));
+  });
+  if (state.sort === "newest")
+    rows.sort((a,b) => String(b.added||"").localeCompare(String(a.added||"")));
+  else if (state.sort === "name")
+    rows.sort((a,b) => String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh"));
+  else
+    rows.sort((a,b) => (b.tested-a.tested) || (b.original-a.original) ||
+                       String(a.name_zh||"").localeCompare(String(b.name_zh||""),"zh"));
+  return rows;
+}
+
+function render(){
+  const rows = filtered();
+  const visible = rows.slice(0, state.shown);
+  $("grid").innerHTML = visible.map(cardHTML).join("");
+  $("countline").innerHTML = SKILLS.length
+    ? `当前显示 <b>${rows.length}</b> / 全库 ${SKILLS.length} 条` : "";
+  $("more").hidden = rows.length <= state.shown;
+  const empty = $("empty");
+  if (SKILLS.length && !rows.length){
+    empty.hidden = false;
+    empty.innerHTML = `<p class="big">这个摊位暂时没货</p>
+      <p>没有符合当前条件的技能。换个关键词，或清掉筛选再逛逛；
+         也欢迎到 GitHub <a href="https://github.com/Nian-N-bit/skill-bazaar-zh/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿收录</a>。</p>`;
+  } else if (!SKILLS.length){
+    empty.hidden = false; /* 内容由 load() 的无数据提示填充 */
+  } else empty.hidden = true;
+  syncURL();
+}
+
+function renderChips(){
+  const counts = {};
+  SKILLS.forEach(s => counts[s.category] = (counts[s.category]||0) + 1);
+  const chip = (id,label,n) =>
+    `<button type="button" class="chip${state.cat===id?" on":""}${n===0&&id!=="all"?" zero":""}" data-cat="${esc(id)}">${esc(label)}<span class="n">${n}</span></button>`;
+  $("chips").innerHTML =
+    chip("all","全部摊位",SKILLS.length) +
+    CATS.map(c => chip(c.id, `${c.icon} ${c.name_zh}`, counts[c.id]||0)).join("");
+}
+
+function renderStats(){
+  const tested = SKILLS.filter(s=>s.tested).length;
+  const original = SKILLS.filter(s=>s.original).length;
+  $("stats").innerHTML =
+    `全库 <b>${SKILLS.length}</b> 条<span class="dot">·</span>` +
+    `<b>${CATS.length}</b> 个行业分类<span class="dot">·</span>` +
+    `亲测 <b>${tested}</b> 条<span class="dot">·</span>原创 <b>${original}</b> 条`;
+}
+
+function syncURL(){
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.cat !== "all") p.set("cat", state.cat);
+  if (state.tested) p.set("tested","1");
+  if (state.original) p.set("original","1");
+  const qs = p.toString();
+  history.replaceState(null,"", qs ? "?" + qs : location.pathname);
+}
+
+function noDataHTML(reason){
+  return `<p class="big">集市还没开张</p>
+    <p>${esc(reason)}</p>
+    <p style="margin-top:10px">维护者：补好 <code>data/skills.yaml</code> 后运行
+       <code>python3 scripts/validate.py</code> 生成 <code>site/data.json</code>，刷新本页即可。
+       本地预览请用 <code>python3 -m http.server</code> 起服务后打开（直接双击文件时浏览器会拦截数据读取）。</p>`;
+}
+
+async function load(){
+  try{
+    const resp = await fetch("data.json", {cache:"no-cache"});
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    SKILLS = Array.isArray(data) ? data : (data.skills || []);
+    if (!Array.isArray(data) && Array.isArray(data.categories) && data.categories.length)
+      CATS = data.categories;
+  }catch(e){
+    SKILLS = [];
+    $("empty").innerHTML = noDataHTML("没能读到技能数据（data.json 不存在或格式有误）。");
+  }
+  catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+  if (!SKILLS.length && !$("empty").innerHTML)
+    $("empty").innerHTML = noDataHTML("数据文件已就位，但里面还没有条目——第一批技能正在上架。");
+  renderStats(); renderChips(); render();
+}
+
+/* ---------- 交互 ---------- */
+let debounce;
+$("q").addEventListener("input", e => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; render(); }, 160);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    e.preventDefault(); $("q").focus();
+  }
+});
+$("chips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  state.cat = btn.dataset.cat; state.shown = PAGE;
+  renderChips(); render();
+});
+for (const [id,key] of [["f-tested","tested"],["f-original","original"],["f-chinese","chinese"]])
+  $(id).addEventListener("change", e => { state[key] = e.target.checked; state.shown = PAGE; render(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; state.shown = PAGE; render(); });
+$("more-btn").addEventListener("click", () => { state.shown += PAGE; render(); });
+
+$("grid").addEventListener("click", async e => {
+  const tag = e.target.closest("[data-tag]");
+  if (tag){ state.q = tag.dataset.tag; $("q").value = state.q; state.shown = PAGE; render(); return; }
+  const btn = e.target.closest(".copybtn");
+  if (!btn) return;
+  const cmd = btn.dataset.cmd;
+  try{ await navigator.clipboard.writeText(cmd); }
+  catch(_){
+    const ta = document.createElement("textarea");
+    ta.value = cmd; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = "已复制 ✓"; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+});
+
+/* 从 URL 参数恢复筛选（方便分享某个分类/搜索） */
+(function initFromURL(){
+  const p = new URLSearchParams(location.search);
+  if (p.get("q")){ state.q = p.get("q"); $("q").value = state.q; }
+  if (p.get("cat")) state.cat = p.get("cat");
+  if (p.get("tested")){ state.tested = true; $("f-tested").checked = true; }
+  if (p.get("original")){ state.original = true; $("f-original").checked = true; }
+})();
+
+load();
+</script>
+</body>
+</html>
