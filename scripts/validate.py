@@ -31,13 +31,26 @@ from bazaar import (  # noqa: E402
     parse_yaml_subset,
 )
 
-REQUIRED_NONEMPTY = ["id", "name", "name_zh", "category", "summary_zh"]
+REQUIRED_NONEMPTY = ["id", "name_zh", "category", "summary_zh"]
 BOOL_FIELDS = ["tested", "original"]
 CHINESE_OK = {"native", "partial", "english", True, False, "true", "false"}
 BOOL_OK = {True, False, "true", "false", "yes", "no", "on", "off", "是", "否"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 REPO_RE = re.compile(r"^[\w.-]+/[\w.-]+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def slim(s: dict) -> dict:
+    """网站数据瘦身：去掉网站不用的字段与可推导字段（url 由 repo 推导，
+    标准 install 由 repo+name 推导，网站端 installCmd 已处理）。"""
+    d = {k: v for k, v in s.items()
+         if k not in ("skill_path", "chinese_level", "url")}
+    std = f"npx skills add {s['repo']} --skill {s['name']}"
+    if d.get("install") == std:
+        d.pop("install", None)
+    if d.get("name") == d.get("id"):
+        d.pop("name", None)
+    return d
 
 
 def main() -> int:
@@ -75,8 +88,8 @@ def main() -> int:
         if sid:
             where = f"条目 {sid}"
 
-        # 字段齐全
-        for f in SKILL_FIELDS:
+        # 字段齐全（url/install/tested/original 可省略：url/install 由 repo+name 推导，布尔默认 false）
+        for f in [x for x in SKILL_FIELDS if x not in ("url", "install", "tested", "original", "name")]:
             if f not in raw:
                 errors.append(f"{where}：缺少字段 {f}")
         for f in REQUIRED_NONEMPTY:
@@ -99,8 +112,8 @@ def main() -> int:
 
         # url 格式（本仓原创可为空，推送后补直达链接）
         url = str(raw.get("url") or "").strip()
-        if not url and raw.get("original") not in (True, "true", "yes", "是"):
-            errors.append(f"{where}：第三方条目必须填 url")
+        if not url and "/" not in str(raw.get("repo") or "") and raw.get("original") not in (True, "true", "yes", "是"):
+            errors.append(f"{where}：第三方条目必须填 url 或 owner/repo 格式的 repo")
         if url:
             p = urlparse(url)
             if p.scheme not in ("http", "https") or "." not in p.netloc:
@@ -140,17 +153,16 @@ def main() -> int:
         lic = str(raw.get("license") or "").strip()
         if not lic or lic.lower() in ("unknown", "noassertion", "none"):
             warnings.append(f"{where}：license 未明确，收录前请确认原仓库许可证")
-        if not original and not str(raw.get("install") or "").strip():
-            warnings.append(f"{where}：install 为空，将由 CLI 按 repo 自动拼 "
-                            "npx skills add 命令")
+        if not original and not str(raw.get("install") or "").strip() and "/" not in repo:
+            warnings.append(f"{where}：install 为空且 repo 不可推导安装命令")
         summary = str(raw.get("summary_zh") or "")
         if len(summary) > 120:
             warnings.append(f"{where}：summary_zh 有 {len(summary)} 字，"
                             "建议压到 120 字内（一句话说清做什么、给谁用）")
         if original:
-            name = str(raw.get("name") or "").strip()
-            if name and not (ROOT / "skills" / name / "SKILL.md").exists():
-                warnings.append(f"{where}：标记为原创，但 skills/{name}/SKILL.md 不存在，"
+            sp = str(raw.get("skill_path") or "").strip()
+            if sp and not (ROOT / sp / "SKILL.md").exists():
+                warnings.append(f"{where}：标记为原创，但 {sp}/SKILL.md 不存在，"
                                 "CLI 将无法直接复制安装")
 
         skills.append(normalize_skill(raw))
@@ -189,12 +201,12 @@ def main() -> int:
                  "count": counts[c["id"]]}
                 for c in cats
             ],
-            "skills": skills_sorted,
+            "skills": [slim(s) for s in skills_sorted],
         }
         out = ROOT / "site" / "data.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         # 确定性输出（无时间戳）：数据没变，文件就不变，方便 CI 做 diff 检查
-        out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                        encoding="utf-8")
         print(f"✓ 已生成 site/data.json（{len(skills_sorted)} 条，"
               f"{len(cats)} 个分类）")
