@@ -275,6 +275,10 @@ def normalize_skill(raw: dict) -> dict:
               "url", "skill_path", "license", "safety", "install", "added"):
         s[f] = "" if s[f] is None else str(s[f]).strip()
     s["summary_zh"] = re.sub(r"\s+", " ", s["summary_zh"])  # 块标量换行压成一行
+    if not s["name"]:  # name 可省略，默认等于 id
+        s["name"] = s["id"]
+    if not s["url"] and "/" in s["repo"]:  # url 可省略，由 repo 推导
+        s["url"] = f"https://github.com/{s['repo']}"
     tags = raw.get("tags") or []
     if isinstance(tags, str):
         tags = [t.strip() for t in re.split(r"[,，、]", tags) if t.strip()]
