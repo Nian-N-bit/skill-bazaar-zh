@@ -44,7 +44,7 @@ def slim(s: dict) -> dict:
     """网站数据瘦身：去掉网站不用的字段与可推导字段（url 由 repo 推导，
     标准 install 由 repo+name 推导，网站端 installCmd 已处理）。"""
     d = {k: v for k, v in s.items()
-         if k not in ("skill_path", "chinese_level", "url")}
+         if k not in ("skill_path", "chinese_level", "url", "notes_zh")}
     std = f"npx skills add {s['repo']} --skill {s['name']}"
     if d.get("install") == std:
         d.pop("install", None)
@@ -129,6 +129,16 @@ def main() -> int:
         for f in BOOL_FIELDS:
             if f in raw and raw[f] not in BOOL_OK:
                 errors.append(f"{where}：{f} 应为 true/false，当前为 {raw[f]!r}")
+        # 集市评级：可省略（按规则计算），写了必须是 1-5 整数
+        if "rating" in raw and raw["rating"] is not None:
+            try:
+                rating_ok = 1 <= int(raw["rating"]) <= 5 and \
+                    str(raw["rating"]).strip() in ("1", "2", "3", "4", "5")
+            except (TypeError, ValueError):
+                rating_ok = False
+            if not rating_ok:
+                errors.append(f"{where}：rating 应为 1-5 整数或省略（自动评级），"
+                              f"当前为 {raw['rating']!r}")
 
         # 日期
         added = str(raw.get("added") or "").strip()
@@ -191,8 +201,9 @@ def main() -> int:
         order = {c["id"]: i for i, c in enumerate(cats)}
         skills_sorted = sorted(
             skills,
-            key=lambda s: (order.get(s["category"], 99), not s["tested"],
-                           not s["original"], s["name_zh"], s["id"]),
+            key=lambda s: (order.get(s["category"], 99), -s.get("rating", 0),
+                           not s["tested"], not s["original"],
+                           s["name_zh"], s["id"]),
         )
         payload = {
             "count": len(skills_sorted),
@@ -203,13 +214,18 @@ def main() -> int:
             ],
             "skills": [slim(s) for s in skills_sorted],
         }
-        out = ROOT / "site" / "data.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        # 确定性输出（无时间戳）：数据没变，文件就不变，方便 CI 做 diff 检查
-        out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
-                       encoding="utf-8")
-        print(f"✓ 已生成 site/data.json（{len(skills_sorted)} 条，"
-              f"{len(cats)} 个分类）")
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for rel in ("site/data.json", "docs/data.json"):  # docs/ 供 GitHub Pages
+            out = ROOT / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            # 确定性输出（无时间戳）：数据没变，文件就不变，方便 CI 做 diff 检查
+            out.write_text(text, encoding="utf-8")
+        from collections import Counter
+        dist = Counter(s["rating"] for s in skills_sorted)
+        print(f"✓ 已生成 site/data.json 与 docs/data.json（{len(skills_sorted)} 条，"
+              f"{len(cats)} 个分类，{len(text.encode('utf-8')) // 1024}KB）")
+        print("  集市评级分布：" + " · ".join(
+            f"{r}星 {dist.get(r, 0)}" for r in (5, 4, 3, 2, 1)))
     else:
         print("✓ 校验通过（--no-write，未生成 data.json）")
     return 0
