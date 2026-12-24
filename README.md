@@ -10,7 +10,7 @@ with Chinese summaries and one-command install.*
 [![GitHub stars](https://img.shields.io/github/stars/Nian-N-bit/skill-bazaar-zh?style=flat-square&color=b23a24)](https://github.com/Nian-N-bit/skill-bazaar-zh/stargazers)
 [![Validate](https://img.shields.io/github/actions/workflow/status/Nian-N-bit/skill-bazaar-zh/validate.yml?style=flat-square&label=validate)](https://github.com/Nian-N-bit/skill-bazaar-zh/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5c6e3c?style=flat-square)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-147条·20行业-9a6f24?style=flat-square)](#分类导航)
+[![Skills](https://img.shields.io/badge/skills-280条·20行业-9a6f24?style=flat-square)](#分类导航)
 
 
 </div>
