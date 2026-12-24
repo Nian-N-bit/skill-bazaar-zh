@@ -1,18 +1,14 @@
-# 技能集市 skill-bazaar-zh · L2 精选种子数据（2026-12-24 首批）
-# 字段: id/name/name_zh/category/tags/summary_zh/repo/url/skill_path/license/chinese/tested/safety/original/install/added[/notes_zh]
-# chinese: native=中文原生 partial=部分中文 english=英文
-# safety: prompt-only=纯指令 with-scripts=含脚本 needs-network=需联网 needs-key=需密钥/账号 high-risk=高风险行业（初步分级，安装前请自行复核技能内容）
-# 第三方条目均于 2026-12-24 用 GitHub API 核实仓库与 SKILL.md 路径存在；summary_zh 为自写中文简介。
-# tested=true 仅限原创与本地确实安装使用过的条目。医疗/法律/金融条目仅作信息整理，不构成专业建议。
+# 技能集市 skill-bazaar-zh · 精选条目数据（280条，2026-12-25扩充至280）
+# 字段: id/name/name_zh/category/tags/summary_zh/repo/skill_path/license/chinese/safety/added
+# 可省略: name(默认=id) url(由repo推导) install(标准npx命令由repo+name推导) tested/original(默认false)
+# chinese: native/partial/english；safety: prompt-only/with-scripts/needs-network/needs-key/high-risk
+# 第三方条目均经GitHub核实SKILL.md路径存在，summary_zh为自写中文简介，只收链接不搬正文。
+# tested=true仅限原创与本地确实使用过的条目。医疗/法律/金融仅作信息整理，不构成专业建议。
 - id: simons-quant
   name: simons_quant
   name_zh: 西蒙斯·量化纪律
   category: finance
-  tags:
-  - 量化
-  - 信号
-  - 纪律
-  - 原创
+  tags: [量化, 信号, 纪律, 原创]
   summary_zh: 信号驱动的短线量化纪律：期望值为正才下单，规则触发就执行
   repo: skill-bazaar-zh
   url: ''
@@ -29,11 +25,7 @@
   name: druckenmiller_trend
   name_zh: 德鲁肯米勒·趋势进攻
   category: finance
-  tags:
-  - 趋势
-  - 板块轮动
-  - 仓位
-  - 原创
+  tags: [趋势, 板块轮动, 仓位, 原创]
   summary_zh: 先大势、再板块、后龙头，判断对敢重仓、证伪立刻离场
   repo: skill-bazaar-zh
   url: ''
@@ -50,11 +42,7 @@
   name: buffett_value
   name_zh: 巴菲特·价值压舱
   category: finance
-  tags:
-  - 价值投资
-  - 护城河
-  - 现金管理
-  - 原创
+  tags: [价值投资, 护城河, 现金管理, 原创]
   summary_zh: 只买看得懂有护城河的公司，现金是弹药，大跌是打折
   repo: skill-bazaar-zh
   url: ''
@@ -71,11 +59,7 @@
   name: lynch_discovery
   name_zh: 林奇·机会发现
   category: finance
-  tags:
-  - 机会发现
-  - 成长股
-  - 试错仓
-  - 原创
+  tags: [机会发现, 成长股, 试错仓, 原创]
   summary_zh: 从生活观察里找机会，小仓试错验证后让赢家奔跑
   repo: skill-bazaar-zh
   url: ''
@@ -92,11 +76,7 @@
   name: duan_common_sense
   name_zh: 段永平·常识风控
   category: finance
-  tags:
-  - 风控
-  - 常识
-  - 不懂不做
-  - 原创
+  tags: [风控, 常识, 不懂不做, 原创]
   summary_zh: 不懂不做，做对的事情；每笔交易前的常识与红线审查
   repo: skill-bazaar-zh
   url: ''
@@ -113,11 +93,7 @@
   name: griffin_multistrat
   name_zh: 格里芬·多策略风控
   category: finance
-  tags:
-  - 多策略
-  - 回撤控制
-  - 组合风险
-  - 原创
+  tags: [多策略, 回撤控制, 组合风险, 原创]
   summary_zh: 多策略低相关分散，子策略触回撤红线自动降额度
   repo: skill-bazaar-zh
   url: ''
@@ -134,11 +110,7 @@
   name: tepper_contrarian
   name_zh: 泰珀·逆向抄底
   category: finance
-  tags:
-  - 逆向投资
-  - 抄底
-  - 估值底部
-  - 原创
+  tags: [逆向投资, 抄底, 估值底部, 原创]
   summary_zh: 恐慌错杀时分批买入好资产，看政策与流动性拐点
   repo: skill-bazaar-zh
   url: ''
@@ -155,11 +127,7 @@
   name: zhu_longrun
   name_zh: 朱少醒·长跑复利
   category: finance
-  tags:
-  - 长期持有
-  - 定投
-  - 复利
-  - 原创
+  tags: [长期持有, 定投, 复利, 原创]
   summary_zh: 选好核心资产长期持有加定投，只因基本面变化卖出
   repo: skill-bazaar-zh
   url: ''
@@ -176,11 +144,7 @@
   name: fengliu_weak
   name_zh: 冯柳·弱者赔率
   category: finance
-  tags:
-  - 弱者体系
-  - 赔率
-  - 预期差
-  - 原创
+  tags: [弱者体系, 赔率, 预期差, 原创]
   summary_zh: 假设自己是市场弱者，只在预期极低、赔率极好时出手
   repo: skill-bazaar-zh
   url: ''
@@ -197,11 +161,7 @@
   name: liang_quantai
   name_zh: 梁文锋·AI量化
   category: finance
-  tags:
-  - AI量化
-  - 多因子
-  - 组合优化
-  - 原创
+  tags: [AI量化, 多因子, 组合优化, 原创]
   summary_zh: 多因子模型打分决定仓位，持续迭代防过拟合
   repo: skill-bazaar-zh
   url: ''
@@ -218,11 +178,7 @@
   name: marks_cycle
   name_zh: 马克斯·周期钟摆
   category: finance
-  tags:
-  - 周期
-  - 情绪钟摆
-  - 第二层次思维
-  - 原创
+  tags: [周期, 情绪钟摆, 第二层次思维, 原创]
   summary_zh: 定位周期与情绪钟摆，用第二层次思维看共识定价
   repo: skill-bazaar-zh
   url: ''
@@ -239,11 +195,7 @@
   name: druckenmiller_macro
   name_zh: 德鲁肯米勒·宏观分析
   category: finance
-  tags:
-  - 宏观
-  - 流动性
-  - 盈利修正
-  - 原创
+  tags: [宏观, 流动性, 盈利修正, 原创]
   summary_zh: 流动性、利率与盈利修正方向的宏观分析报告框架
   repo: skill-bazaar-zh
   url: ''
@@ -260,11 +212,7 @@
   name: burry_contrarian
   name_zh: 伯里·逆向基本面
   category: finance
-  tags:
-  - 逆向
-  - 定价错误
-  - 催化剂
-  - 原创
+  tags: [逆向, 定价错误, 催化剂, 原创]
   summary_zh: 找定价错误并写清证据链、催化剂与下行风险
   repo: skill-bazaar-zh
   url: ''
@@ -281,11 +229,7 @@
   name: damodaran_valuation
   name_zh: 达摩达兰·估值分析
   category: finance
-  tags:
-  - 估值
-  - DCF
-  - 隐含预期
-  - 原创
+  tags: [估值, DCF, 隐含预期, 原创]
   summary_zh: 故事与数字一致的DCF加相对估值，反推隐含预期
   repo: skill-bazaar-zh
   url: ''
@@ -302,11 +246,7 @@
   name: murphy_technical
   name_zh: 墨菲·技术分析
   category: finance
-  tags:
-  - 技术分析
-  - 趋势
-  - 量价
-  - 原创
+  tags: [技术分析, 趋势, 量价, 原创]
   summary_zh: 趋势、均线、量价与跨市场验证的技术分析框架
   repo: skill-bazaar-zh
   url: ''
@@ -323,11 +263,7 @@
   name: creative_iteration_diagnosis
   name_zh: 创作迭代诊断
   category: design
-  tags:
-  - 创作迭代
-  - 反馈诊断
-  - 版本管理
-  - 原创
+  tags: [创作迭代, 反馈诊断, 版本管理, 原创]
   summary_zh: 短反馈先定位失败轴，只改那一轴，不推倒重做
   repo: skill-bazaar-zh
   url: ''
@@ -344,11 +280,7 @@
   name: document_claim_verification
   name_zh: 文档主张核验
   category: research
-  tags:
-  - 文档核验
-  - 范围层级
-  - 事实核查
-  - 原创
+  tags: [文档核验, 范围层级, 事实核查, 原创]
   summary_zh: 先分清文档的范围层级，再判定是否真矛盾，避免误读
   repo: skill-bazaar-zh
   url: ''
@@ -365,11 +297,7 @@
   name: mobile_web_game_landscape
   name_zh: 手游横屏适配
   category: game
-  tags:
-  - 横屏
-  - 移动端
-  - 网页游戏
-  - 原创
+  tags: [横屏, 移动端, 网页游戏, 原创]
   summary_zh: 用CSS旋转实现手机网页游戏横屏，避开全屏API冻结坑
   repo: skill-bazaar-zh
   url: ''
@@ -386,11 +314,7 @@
   name: platform_game_benchmarking
   name_zh: 平台游戏对标
   category: game
-  tags:
-  - 游戏对标
-  - 品类研究
-  - 立项
-  - 原创
+  tags: [游戏对标, 品类研究, 立项, 原创]
   summary_zh: 做游戏前先对标目标平台热门作品的玩法与画面标准
   repo: skill-bazaar-zh
   url: ''
@@ -404,2498 +328,2970 @@
   added: '2026-12-24'
   notes_zh: 本仓原创，待推送；推送后可用 npx skills add 安装。
 - id: systematic-debugging
-  name: systematic-debugging
   name_zh: 系统化调试
   category: dev
-  tags:
-  - systematic
-  - debugging
+  tags: [systematic, debugging]
   summary_zh: 先找根因再动手修的四阶段调试流程，避免瞎猜式改代码
   repo: obra/superpowers
-  url: https://github.com/obra/superpowers
   skill_path: skills/systematic-debugging
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add obra/superpowers --skill systematic-debugging
   added: '2026-12-24'
 - id: test-driven-development
-  name: test-driven-development
   name_zh: 测试驱动开发
   category: dev
-  tags:
-  - test
-  - driven
-  - development
+  tags: [test, driven, development]
   summary_zh: 红-绿-重构循环写功能，先写失败测试再写实现
   repo: obra/superpowers
-  url: https://github.com/obra/superpowers
   skill_path: skills/test-driven-development
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add obra/superpowers --skill test-driven-development
   added: '2026-12-24'
 - id: requesting-code-review
-  name: requesting-code-review
   name_zh: 请求代码审查
   category: dev
-  tags:
-  - requesting
-  - code
-  - review
+  tags: [requesting, code, review]
   summary_zh: 完成任务后主动发起代码审查并处理反馈的流程
   repo: obra/superpowers
-  url: https://github.com/obra/superpowers
   skill_path: skills/requesting-code-review
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add obra/superpowers --skill requesting-code-review
   added: '2026-12-24'
 - id: code-review
-  name: code-review
   name_zh: 双轴代码审查
   category: dev
-  tags:
-  - code
-  - review
+  tags: [code, review]
   summary_zh: 从规范符合与需求符合两个维度审查分支改动
   repo: mattpocock/skills
-  url: https://github.com/mattpocock/skills
   skill_path: skills/engineering/code-review
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add mattpocock/skills --skill code-review
   added: '2026-12-24'
 - id: api-and-interface-design
-  name: api-and-interface-design
   name_zh: API与接口设计
   category: dev
-  tags:
-  - api
-  - and
-  - interface
+  tags: [api, and, interface]
   summary_zh: 设计稳定易用的API与模块边界，含版本与错误处理约定
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/api-and-interface-design
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill api-and-interface-design
   added: '2026-12-24'
 - id: performance-optimization
-  name: performance-optimization
   name_zh: 性能优化
   category: dev
-  tags:
-  - performance
-  - optimization
+  tags: [performance, optimization]
   summary_zh: 先测量定位瓶颈再优化，避免凭感觉调性能
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/performance-optimization
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill performance-optimization
   added: '2026-12-24'
 - id: vercel-react-best-practices
-  name: vercel-react-best-practices
   name_zh: React最佳实践
   category: dev
-  tags:
-  - vercel
-  - react
-  - best
-  - 官方
+  tags: [vercel, react, best, 官方]
   summary_zh: Vercel出品的React/Next.js性能与写法规范集
   repo: vercel-labs/agent-skills
-  url: https://github.com/vercel-labs/agent-skills
   skill_path: skills/react-best-practices
   license: unknown
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。
 - id: webapp-testing
-  name: webapp-testing
   name_zh: Web应用测试
   category: dev
-  tags:
-  - webapp
-  - testing
-  - 官方
+  tags: [webapp, testing, 官方]
   summary_zh: 用Playwright对本地Web应用做功能与界面测试
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/webapp-testing
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill webapp-testing
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: zh-code-reviewer
-  name: zh-code-reviewer
   name_zh: 中文代码审查
   category: dev
-  tags:
-  - code
-  - reviewer
-  - 中文原生
+  tags: [code, reviewer, 中文原生]
   summary_zh: 用中文输出代码审查意见，适合中文团队评审
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/zh-code-reviewer
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill zh-code-reviewer
   added: '2026-12-24'
 - id: test-generator
-  name: test-generator
   name_zh: 测试用例生成
   category: dev
-  tags:
-  - test
-  - generator
-  - 中文原生
+  tags: [test, generator, 中文原生]
   summary_zh: 为现有代码自动生成单元测试的中文技能
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/test-generator
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill test-generator
   added: '2026-12-24'
 - id: mcp-builder
-  name: mcp-builder
   name_zh: MCP服务器构建
   category: ai-agent
-  tags:
-  - mcp
-  - builder
-  - 官方
+  tags: [mcp, builder, 官方]
   summary_zh: 指导构建高质量MCP服务器，把外部API接给Agent
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/mcp-builder
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill mcp-builder
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: skill-creator
-  name: skill-creator
   name_zh: 技能创建器
   category: ai-agent
-  tags:
-  - skill
-  - creator
-  - 官方
+  tags: [skill, creator, 官方]
   summary_zh: 官方出品：从零创建、改进与评测Agent技能
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/skill-creator
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill skill-creator
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: claude-api
-  name: claude-api
   name_zh: Claude API开发
   category: ai-agent
-  tags:
-  - claude
-  - api
-  - 官方
+  tags: [claude, api, 官方]
   summary_zh: 用Claude API/SDK构建应用的官方参考技能
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/claude-api
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add anthropics/skills --skill claude-api
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: brainstorming
-  name: brainstorming
   name_zh: 头脑风暴先行
   category: ai-agent
-  tags:
-  - brainstorming
+  tags: [brainstorming]
   summary_zh: 动手前先澄清需求与设计方案的苏格拉底式流程
   repo: obra/superpowers
-  url: https://github.com/obra/superpowers
   skill_path: skills/brainstorming
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add obra/superpowers --skill brainstorming
   added: '2026-12-24'
 - id: dispatching-parallel-agents
-  name: dispatching-parallel-agents
   name_zh: 并行子Agent调度
   category: ai-agent
-  tags:
-  - dispatching
-  - parallel
-  - agents
+  tags: [dispatching, parallel, agents]
   summary_zh: 把独立任务拆给多个子Agent并行执行的调度方法
   repo: obra/superpowers
-  url: https://github.com/obra/superpowers
   skill_path: skills/dispatching-parallel-agents
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add obra/superpowers --skill dispatching-parallel-agents
   added: '2026-12-24'
 - id: context-engineering
-  name: context-engineering
   name_zh: 上下文工程
   category: ai-agent
-  tags:
-  - context
-  - engineering
+  tags: [context, engineering]
   summary_zh: 管理Agent上下文窗口，让输出更稳更准
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/context-engineering
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill context-engineering
   added: '2026-12-24'
 - id: writing-for-agents
-  name: writing-for-agents
   name_zh: 为Agent写文档
   category: ai-agent
-  tags:
-  - writing
-  - for
-  - agents
+  tags: [writing, for, agents]
   summary_zh: 写Agent能读懂的指令与文档的方法论
   repo: mattpocock/skills
-  url: https://github.com/mattpocock/skills
   skill_path: skills/productivity/writing-for-agents
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add mattpocock/skills --skill writing-for-agents
   added: '2026-12-24'
 - id: agent-platform-rag-engine-management
-  name: agent-platform-rag-engine-management
   name_zh: RAG引擎管理
   category: ai-agent
-  tags:
-  - agent
-  - platform
-  - rag
-  - 官方
+  tags: [agent, platform, rag, 官方]
   summary_zh: 在Google云上管理RAG语料与检索的官方技能
   repo: google/skills
-  url: https://github.com/google/skills
   skill_path: skills/cloud/agent-platform-rag-engine-management
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add google/skills --skill agent-platform-rag-engine-management
   added: '2026-12-24'
 - id: sql-optimization
-  name: sql-optimization
   name_zh: SQL优化
   category: data
-  tags:
-  - sql
-  - optimization
-  - 官方
+  tags: [sql, optimization, 官方]
   summary_zh: 分析慢查询并给出索引与改写建议
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/sql-optimization
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill sql-optimization
   added: '2026-12-24'
 - id: sql-code-review
-  name: sql-code-review
   name_zh: SQL代码审查
   category: data
-  tags:
-  - sql
-  - code
-  - review
-  - 官方
+  tags: [sql, code, review, 官方]
   summary_zh: 审查SQL的正确性、性能与安全问题
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/sql-code-review
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill sql-code-review
   added: '2026-12-24'
 - id: bigquery-basics
-  name: bigquery-basics
   name_zh: BigQuery入门
   category: data
-  tags:
-  - bigquery
-  - basics
-  - 官方
+  tags: [bigquery, basics, 官方]
   summary_zh: BigQuery建表查询与成本控制的官方基础技能
   repo: google/skills
-  url: https://github.com/google/skills
   skill_path: skills/cloud/bigquery-basics
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add google/skills --skill bigquery-basics
   added: '2026-12-24'
 - id: google-analytics-data-api-basics
-  name: google-analytics-data-api-basics
   name_zh: GA数据API
   category: data
-  tags:
-  - google
-  - analytics
-  - data
-  - 官方
+  tags: [google, analytics, data, 官方]
   summary_zh: 用Google Analytics Data API拉取分析报表
   repo: google/skills
-  url: https://github.com/google/skills
   skill_path: skills/analytics/google-analytics-data-api-basics
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add google/skills --skill google-analytics-data-api-basics
   added: '2026-12-24'
 - id: sqlite-analyst
   name: SQLite Analyst
   name_zh: SQLite数据分析
   category: data
-  tags:
-  - SQLite Analyst
+  tags: [SQLite Analyst]
   summary_zh: 直接对SQLite数据库提问并生成分析结论
   repo: agentskillexchange/skills
-  url: https://github.com/agentskillexchange/skills
   skill_path: skills/sqlite-analyst
   license: MIT
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add agentskillexchange/skills --skill SQLite Analyst
   added: '2026-12-24'
 - id: data-quality-tests-warehouse-bigquery
-  name: data-quality-tests-warehouse-bigquery
   name_zh: 数仓数据质量测试
   category: data
-  tags:
-  - data
-  - quality
-  - tests
+  tags: [data, quality, tests]
   summary_zh: 为BigQuery数仓设计数据质量校验用例
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/data-quality-tests-warehouse-bigquery
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill data-quality-tests-warehouse-bigquery
   added: '2026-12-24'
 - id: ci-cd-and-automation
-  name: ci-cd-and-automation
   name_zh: CI/CD自动化
   category: devops
-  tags:
-  - and
-  - automation
+  tags: [and, automation]
   summary_zh: 搭建持续集成与自动化发布流水线的工程规范
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/ci-cd-and-automation
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill ci-cd-and-automation
   added: '2026-12-24'
 - id: observability-and-instrumentation
-  name: observability-and-instrumentation
   name_zh: 可观测性埋点
   category: devops
-  tags:
-  - observability
-  - and
-  - instrumentation
+  tags: [observability, and, instrumentation]
   summary_zh: 日志、指标、链路追踪的埋点与告警设计
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/observability-and-instrumentation
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill observability-and-instrumentation
   added: '2026-12-24'
 - id: deploy-to-vercel
-  name: deploy-to-vercel
   name_zh: 部署到Vercel
   category: devops
-  tags:
-  - deploy
-  - vercel
-  - 官方
+  tags: [deploy, vercel, 官方]
   summary_zh: 把项目一键部署到Vercel并处理配置
   repo: vercel-labs/agent-skills
-  url: https://github.com/vercel-labs/agent-skills
   skill_path: skills/deploy-to-vercel
   license: unknown
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add vercel-labs/agent-skills --skill deploy-to-vercel
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。
 - id: cloudflare-deploy
-  name: cloudflare-deploy
   name_zh: Cloudflare部署
   category: devops
-  tags:
-  - cloudflare
-  - deploy
-  - 官方
+  tags: [cloudflare, deploy, 官方]
   summary_zh: 把应用部署到Cloudflare平台的精选技能
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/cloudflare-deploy
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add openai/skills --skill cloudflare-deploy
   added: '2026-12-24'
 - id: gke-basics
-  name: gke-basics
   name_zh: GKE入门
   category: devops
-  tags:
-  - gke
-  - basics
-  - 官方
+  tags: [gke, basics, 官方]
   summary_zh: Google Kubernetes Engine集群基础操作官方技能
   repo: google/skills
-  url: https://github.com/google/skills
   skill_path: skills/cloud/gke-basics
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add google/skills --skill gke-basics
   added: '2026-12-24'
 - id: github-actions-gen
-  name: github-actions-gen
   name_zh: GitHub Actions生成
   category: devops
-  tags:
-  - github
-  - actions
-  - gen
-  - 中文原生
+  tags: [github, actions, gen, 中文原生]
   summary_zh: 用中文描述生成CI工作流配置
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/github-actions-gen
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill github-actions-gen
   added: '2026-12-24'
 - id: log-analyzer
-  name: log-analyzer
   name_zh: 日志分析
   category: devops
-  tags:
-  - log
-  - analyzer
-  - 中文原生
+  tags: [log, analyzer, 中文原生]
   summary_zh: 解析应用日志定位错误模式的中文技能
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/log-analyzer
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill log-analyzer
   added: '2026-12-24'
 - id: security-and-hardening
-  name: security-and-hardening
   name_zh: 安全加固
   category: security
-  tags:
-  - security
-  - and
-  - hardening
+  tags: [security, and, hardening]
   summary_zh: Web应用常见漏洞防护与安全加固清单
   repo: addyosmani/agent-skills
-  url: https://github.com/addyosmani/agent-skills
   skill_path: skills/security-and-hardening
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add addyosmani/agent-skills --skill security-and-hardening
   added: '2026-12-24'
 - id: security-threat-model
-  name: security-threat-model
   name_zh: 威胁建模
   category: security
-  tags:
-  - security
-  - threat
-  - model
-  - 官方
+  tags: [security, threat, model, 官方]
   summary_zh: 为系统做结构化威胁建模与风险排序
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/security-threat-model
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add openai/skills --skill security-threat-model
   added: '2026-12-24'
 - id: security-best-practices
-  name: security-best-practices
   name_zh: 安全最佳实践
   category: security
-  tags:
-  - security
-  - best
-  - practices
-  - 官方
+  tags: [security, best, practices, 官方]
   summary_zh: 按语言与框架给出安全编码最佳实践
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/security-best-practices
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add openai/skills --skill security-best-practices
   added: '2026-12-24'
 - id: security-audit
-  name: security-audit
   name_zh: 中文安全审计
   category: security
-  tags:
-  - security
-  - audit
-  - 中文原生
+  tags: [security, audit, 中文原生]
   summary_zh: 用中文做代码与依赖的安全审计
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/security-audit
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill security-audit
   added: '2026-12-24'
 - id: dep-auditor
-  name: dep-auditor
   name_zh: 依赖审计
   category: security
-  tags:
-  - dep
-  - auditor
-  - 中文原生
+  tags: [dep, auditor, 中文原生]
   summary_zh: 检查项目依赖的漏洞与许可证风险
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/dep-auditor
   license: MIT
   chinese: native
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill dep-auditor
   added: '2026-12-24'
 - id: application-security-secure-code-review
-  name: application-security-secure-code-review
   name_zh: 安全代码审查
   category: security
-  tags:
-  - application
-  - security
-  - secure
+  tags: [application, security, secure]
   summary_zh: 应用安全视角的代码审查流程与检查点
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/application-security-secure-code-review
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill application-security-secure-code-review
   added: '2026-12-24'
 - id: frontend-design
-  name: frontend-design
   name_zh: 前端视觉设计
   category: design
-  tags:
-  - frontend
-  - design
-  - 官方
+  tags: [frontend, design, 官方]
   summary_zh: 做出有设计感而非模板味的前端界面
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/frontend-design
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill frontend-design
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: canvas-design
-  name: canvas-design
   name_zh: 画布视觉设计
   category: design
-  tags:
-  - canvas
-  - design
-  - 官方
+  tags: [canvas, design, 官方]
   summary_zh: 生成海报与视觉作品的画布设计技能
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/canvas-design
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill canvas-design
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: brand-guidelines
-  name: brand-guidelines
   name_zh: 品牌规范应用
   category: design
-  tags:
-  - brand
-  - guidelines
-  - 官方
+  tags: [brand, guidelines, 官方]
   summary_zh: 把品牌色、字体等规范应用到产出物
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/brand-guidelines
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill brand-guidelines
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: theme-factory
-  name: theme-factory
   name_zh: 主题工厂
   category: design
-  tags:
-  - theme
-  - factory
-  - 官方
+  tags: [theme, factory, 官方]
   summary_zh: 为文档与页面批量生成配色主题
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/theme-factory
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill theme-factory
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: web-design-guidelines
-  name: web-design-guidelines
   name_zh: Web设计规范审查
   category: design
-  tags:
-  - web
-  - design
-  - guidelines
-  - 官方
+  tags: [web, design, guidelines, 官方]
   summary_zh: 按Vercel设计规范审查界面可用性问题
   repo: vercel-labs/agent-skills
-  url: https://github.com/vercel-labs/agent-skills
   skill_path: skills/web-design-guidelines
   license: unknown
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add vercel-labs/agent-skills --skill web-design-guidelines
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。
 - id: figma-generate-design
-  name: figma-generate-design
   name_zh: Figma生成设计稿
   category: design
-  tags:
-  - figma
-  - generate
-  - design
-  - 官方
+  tags: [figma, generate, design, 官方]
   summary_zh: 在Figma中生成与编辑设计稿的精选技能
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/figma-generate-design
   license: Figma Developer Terms
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add openai/skills --skill figma-generate-design
   added: '2026-12-24'
 - id: penpot-uiux-design
-  name: penpot-uiux-design
   name_zh: Penpot UI/UX设计
   category: design
-  tags:
-  - penpot
-  - uiux
-  - design
-  - 官方
+  tags: [penpot, uiux, design, 官方]
   summary_zh: 用开源Penpot做界面设计协作
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/penpot-uiux-design
   license: MIT
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add github/awesome-copilot --skill penpot-uiux-design
   added: '2026-12-24'
 - id: chinese-novelist
-  name: chinese-novelist
   name_zh: 中文小说创作
   category: writing
-  tags:
-  - chinese
-  - novelist
-  - 中文原生
-  - 亲测
+  tags: [chinese, novelist, 中文原生, 亲测]
   summary_zh: 中文长篇小说的选题、大纲与章节写作全流程
   repo: PenglongHuang/chinese-novelist-skill
-  url: https://github.com/PenglongHuang/chinese-novelist-skill
   skill_path: .
   license: MIT
   chinese: native
   tested: true
   safety: prompt-only
-  original: false
   install: npx skills add PenglongHuang/chinese-novelist-skill
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: webnovel-init
-  name: webnovel-init
   name_zh: 网文开书初始化
   category: writing
-  tags:
-  - webnovel
-  - init
-  - 中文原生
-  - 亲测
+  tags: [webnovel, init, 中文原生, 亲测]
   summary_zh: 网文项目初始化：设定、主角与世界观落盘
   repo: lingfengQAQ/webnovel-writer
-  url: https://github.com/lingfengQAQ/webnovel-writer
   skill_path: webnovel-writer/skills/webnovel-init
   license: GPL-3.0
   chinese: native
   tested: true
   safety: with-scripts
-  original: false
-  install: npx skills add lingfengQAQ/webnovel-writer --skill webnovel-init
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: webnovel-write
-  name: webnovel-write
   name_zh: 网文章节写作
   category: writing
-  tags:
-  - webnovel
-  - write
-  - 中文原生
-  - 亲测
+  tags: [webnovel, write, 中文原生, 亲测]
   summary_zh: 带记忆与一致性检查的网文章节续写
   repo: lingfengQAQ/webnovel-writer
-  url: https://github.com/lingfengQAQ/webnovel-writer
   skill_path: webnovel-writer/skills/webnovel-write
   license: GPL-3.0
   chinese: native
   tested: true
   safety: with-scripts
-  original: false
-  install: npx skills add lingfengQAQ/webnovel-writer --skill webnovel-write
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: webnovel-review
-  name: webnovel-review
   name_zh: 网文审稿
   category: writing
-  tags:
-  - webnovel
-  - review
-  - 中文原生
-  - 亲测
+  tags: [webnovel, review, 中文原生, 亲测]
   summary_zh: 对已写章节做一致性与质量审查
   repo: lingfengQAQ/webnovel-writer
-  url: https://github.com/lingfengQAQ/webnovel-writer
   skill_path: webnovel-writer/skills/webnovel-review
   license: GPL-3.0
   chinese: native
   tested: true
   safety: with-scripts
-  original: false
-  install: npx skills add lingfengQAQ/webnovel-writer --skill webnovel-review
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: deslop
-  name: deslop
   name_zh: 去AI味润色
   category: writing
-  tags:
-  - deslop
-  - 亲测
+  tags: [deslop, 亲测]
   summary_zh: 删掉套话与公式化表达，让文字更像人写的
   repo: stephenturner/skill-deslop
-  url: https://github.com/stephenturner/skill-deslop
   skill_path: .
   license: MIT
   chinese: english
   tested: true
   safety: prompt-only
-  original: false
   install: npx skills add stephenturner/skill-deslop
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: doc-coauthoring
-  name: doc-coauthoring
   name_zh: 文档共创
   category: writing
-  tags:
-  - doc
-  - coauthoring
-  - 官方
+  tags: [doc, coauthoring, 官方]
   summary_zh: 结构化共创方案、规格等长文档的流程
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/doc-coauthoring
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill doc-coauthoring
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: web-novel-writing-master
-  name: web-novel-writing-master
   name_zh: 网文写作大师
   category: writing
-  tags:
-  - web
-  - novel
-  - writing
-  - 中文原生
+  tags: [web, novel, writing, 中文原生]
   summary_zh: 蒸馏网文行业经验的中文写作方法论技能
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/web-novel-writing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill web-novel-writing-master
   added: '2026-12-24'
 - id: xiaohongshu-ops-master
-  name: xiaohongshu-ops-master
   name_zh: 小红书运营大师
   category: media
-  tags:
-  - xiaohongshu
-  - ops
-  - master
-  - 中文原生
+  tags: [xiaohongshu, ops, master, 中文原生]
   summary_zh: 小红书选题、笔记与账号运营的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/xiaohongshu-ops-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill xiaohongshu-ops-master
   added: '2026-12-24'
 - id: wechat-article-writing-master
-  name: wechat-article-writing-master
   name_zh: 公众号写作大师
   category: media
-  tags:
-  - wechat
-  - article
-  - writing
-  - 中文原生
+  tags: [wechat, article, writing, 中文原生]
   summary_zh: 微信公众号选题与长文写作的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/wechat-article-writing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill wechat-article-writing-master
   added: '2026-12-24'
 - id: zhihu-ai-creator-master
-  name: zhihu-ai-creator-master
   name_zh: 知乎创作大师
   category: media
-  tags:
-  - zhihu
-  - creator
-  - master
-  - 中文原生
+  tags: [zhihu, creator, master, 中文原生]
   summary_zh: 知乎答题与专栏创作的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/zhihu-ai-creator-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill zhihu-ai-creator-master
   added: '2026-12-24'
 - id: newsletter-creator-economy-master
-  name: newsletter-creator-economy-master
   name_zh: Newsletter创作经济
   category: media
-  tags:
-  - newsletter
-  - creator
-  - economy
-  - 中文原生
+  tags: [newsletter, creator, economy, 中文原生]
   summary_zh: 邮件订阅专栏的定位、增长与变现方法
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/newsletter-creator-economy-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill newsletter-creator-economy-master
   added: '2026-12-24'
 - id: wechatsync-publisher
-  name: wechatsync-publisher
   name_zh: 公众号同步发布
   category: media
-  tags:
-  - wechatsync
-  - publisher
-  - 中文原生
+  tags: [wechatsync, publisher, 中文原生]
   summary_zh: 把文章同步发布到微信公众号的工具型技能
   repo: anbeime/skill
-  url: https://github.com/anbeime/skill
   skill_path: skills/wechatsync-publisher/wechatsync-publisher
   license: CC-BY-NC-4.0
   chinese: native
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add anbeime/skill --skill wechatsync-publisher
   added: '2026-12-24'
 - id: content-research-writer
-  name: content-research-writer
   name_zh: 内容调研写作
   category: media
-  tags:
-  - content
-  - research
-  - writer
+  tags: [content, research, writer]
   summary_zh: 先调研资料再写有出处的内容长文
   repo: ComposioHQ/awesome-claude-skills
-  url: https://github.com/ComposioHQ/awesome-claude-skills
   skill_path: content-research-writer
   license: unknown
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add ComposioHQ/awesome-claude-skills --skill content-research-writer
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。
 - id: remotion-best-practices
-  name: remotion-best-practices
   name_zh: Remotion最佳实践
   category: video
-  tags:
-  - remotion
-  - best
-  - practices
-  - 官方
-  - 亲测
+  tags: [remotion, best, practices, 官方, 亲测]
   summary_zh: 用React做程序化视频的官方最佳实践
   repo: remotion-dev/skills
-  url: https://github.com/remotion-dev/skills
   skill_path: skills/remotion-best-practices
   license: unknown
   chinese: english
   tested: true
   safety: prompt-only
-  original: false
-  install: npx skills add remotion-dev/skills --skill remotion-best-practices
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。本地已安装使用过。
 - id: remotion-captions
-  name: remotion-captions
   name_zh: Remotion字幕
   category: video
-  tags:
-  - remotion
-  - captions
-  - 官方
-  - 亲测
+  tags: [remotion, captions, 官方, 亲测]
   summary_zh: 为Remotion视频生成与排版字幕
   repo: remotion-dev/skills
-  url: https://github.com/remotion-dev/skills
   skill_path: skills/remotion-captions
   license: unknown
   chinese: english
   tested: true
   safety: prompt-only
-  original: false
-  install: npx skills add remotion-dev/skills --skill remotion-captions
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。本地已安装使用过。
 - id: remotion-render
-  name: remotion-render
   name_zh: Remotion渲染
   category: video
-  tags:
-  - remotion
-  - render
-  - 官方
-  - 亲测
+  tags: [remotion, render, 官方, 亲测]
   summary_zh: Remotion视频渲染与导出参数指南
   repo: remotion-dev/skills
-  url: https://github.com/remotion-dev/skills
   skill_path: skills/remotion-render
   license: unknown
   chinese: english
   tested: true
   safety: with-scripts
-  original: false
-  install: npx skills add remotion-dev/skills --skill remotion-render
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。本地已安装使用过。
 - id: muse-video-prompt-skill
-  name: muse-video-prompt-skill
   name_zh: 视频提示词导演
   category: video
-  tags:
-  - muse
-  - video
-  - prompt
-  - 亲测
+  tags: [muse, video, prompt, 亲测]
   summary_zh: 六段式电影感提示词与多段拼接、抽帧验收流程
   repo: masonmosen/muse-video-prompt-skill
-  url: https://github.com/masonmosen/muse-video-prompt-skill
   skill_path: .
   license: MIT
   chinese: partial
   tested: true
   safety: with-scripts
-  original: false
   install: npx skills add masonmosen/muse-video-prompt-skill
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: ai-video-producer
-  name: ai-video-producer
   name_zh: AI视频制作
   category: video
-  tags:
-  - video
-  - producer
-  - 中文原生
+  tags: [video, producer, 中文原生]
   summary_zh: 中文AI视频策划与制作流程技能
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/ai-video-producer
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill ai-video-producer
   added: '2026-12-24'
 - id: transcribe
-  name: transcribe
   name_zh: 音频转文字
   category: video
-  tags:
-  - transcribe
-  - 官方
+  tags: [transcribe, 官方]
   summary_zh: 把录音与视频语音转成文字稿
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/transcribe
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add openai/skills --skill transcribe
   added: '2026-12-24'
 - id: ai-short-drama-master
-  name: ai-short-drama-master
   name_zh: AI短剧大师
   category: video
-  tags:
-  - short
-  - drama
-  - master
-  - 中文原生
+  tags: [short, drama, master, 中文原生]
   summary_zh: AI短剧剧本、分镜与制作的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/ai-short-drama-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill ai-short-drama-master
   added: '2026-12-24'
 - id: slack-gif-creator
-  name: slack-gif-creator
   name_zh: GIF动图制作
   category: video
-  tags:
-  - slack
-  - gif
-  - creator
-  - 官方
+  tags: [slack, gif, creator, 官方]
   summary_zh: 为Slack等场景制作优化过的GIF动图
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/slack-gif-creator
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill slack-gif-creator
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: pixelfx
-  name: pixelfx
   name_zh: 像素特效库
   category: game
-  tags:
-  - pixelfx
-  - 亲测
+  tags: [pixelfx, 亲测]
   summary_zh: 244个代码生成的像素风特效，适合像素游戏
   repo: patch-gg/pixelfx
-  url: https://github.com/patch-gg/pixelfx
   skill_path: skills/pixelfx
   license: MIT
   chinese: english
   tested: true
   safety: with-scripts
-  original: false
-  install: npx skills add patch-gg/pixelfx --skill pixelfx
   added: '2026-12-24'
   notes_zh: 本地已安装使用过。
 - id: game-design-master
-  name: game-design-master
   name_zh: 游戏设计大师
   category: game
-  tags:
-  - game
-  - design
-  - master
-  - 中文原生
+  tags: [game, design, master, 中文原生]
   summary_zh: 游戏玩法、数值与关卡设计的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/game-design-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill game-design-master
   added: '2026-12-24'
 - id: game-engine
-  name: game-engine
   name_zh: 游戏引擎开发
   category: game
-  tags:
-  - game
-  - engine
-  - 官方
+  tags: [game, engine, 官方]
   summary_zh: 游戏引擎架构与核心系统开发辅助
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/game-engine
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill game-engine
   added: '2026-12-24'
 - id: gameplay-systems-game-feel-tuning
-  name: gameplay-systems-game-feel-tuning
   name_zh: 游戏手感调优
   category: game
-  tags:
-  - gameplay
-  - systems
-  - game
+  tags: [gameplay, systems, game]
   summary_zh: 打击感、反馈与操作手感的系统化调优
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/gameplay-systems-game-feel-tuning
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill gameplay-systems-game-feel-tuning
   added: '2026-12-24'
 - id: gameplay-systems-save-system-design
-  name: gameplay-systems-save-system-design
   name_zh: 存档系统设计
   category: game
-  tags:
-  - gameplay
-  - systems
-  - save
+  tags: [gameplay, systems, save]
   summary_zh: 游戏存档结构、版本迁移与防损坏设计
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/gameplay-systems-save-system-design
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill gameplay-systems-save-system-design
   added: '2026-12-24'
 - id: summarizing-earnings-calls
-  name: summarizing-earnings-calls
   name_zh: 财报电话会摘要
   category: finance
-  tags:
-  - summarizing
-  - earnings
-  - calls
+  tags: [summarizing, earnings, calls]
   summary_zh: 把上市公司财报电话会整理成要点摘要
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/finance/summarizing-earnings-calls
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill summarizing-earnings-calls
   added: '2026-12-24'
   notes_zh: 仅供学习研究，不构成投资建议。
 - id: synthesizing-financial-statements
-  name: synthesizing-financial-statements
   name_zh: 财务报表综合分析
   category: finance
-  tags:
-  - synthesizing
-  - financial
-  - statements
+  tags: [synthesizing, financial, statements]
   summary_zh: 三张报表联动解读与异常信号梳理
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/finance/synthesizing-financial-statements
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill synthesizing-financial-statements
   added: '2026-12-24'
   notes_zh: 仅供学习研究，不构成投资建议。
 - id: personal-investing-master
-  name: personal-investing-master
   name_zh: 个人投资大师
   category: finance
-  tags:
-  - personal
-  - investing
-  - master
-  - 中文原生
+  tags: [personal, investing, master, 中文原生]
   summary_zh: 个人资产配置与投资纪律的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/personal-investing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add swaylq/master-skill --skill personal-investing-master
   added: '2026-12-24'
   notes_zh: 仅供学习研究，不构成投资建议。
 - id: corporate-finance-cfo-master
-  name: corporate-finance-cfo-master
   name_zh: CFO财务大师
   category: finance
-  tags:
-  - corporate
-  - finance
-  - cfo
-  - 中文原生
+  tags: [corporate, finance, cfo, 中文原生]
   summary_zh: 企业财务管理与资金规划的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/corporate-finance-cfo-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add swaylq/master-skill --skill corporate-finance-cfo-master
   added: '2026-12-24'
   notes_zh: 仅供学习研究，不构成投资建议。
 - id: stock-analysis
-  name: stock-analysis
   name_zh: 股票分析
   category: finance
-  tags:
-  - stock
-  - analysis
-  - 中文原生
+  tags: [stock, analysis, 中文原生]
   summary_zh: 个股基本面与行情分析的中文技能
   repo: anbeime/skill
-  url: https://github.com/anbeime/skill
   skill_path: skills/stock-analysis/stock-analysis
   license: CC-BY-NC-4.0
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add anbeime/skill --skill stock-analysis
   added: '2026-12-24'
   notes_zh: 仅供学习研究，不构成投资建议。
 - id: ai-product-manager-master
-  name: ai-product-manager-master
   name_zh: AI产品经理大师
   category: business
-  tags:
-  - product
-  - manager
-  - master
-  - 中文原生
+  tags: [product, manager, master, 中文原生]
   summary_zh: AI产品定位、需求与路线图的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/ai-product-manager-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill ai-product-manager-master
   added: '2026-12-24'
 - id: independent-developer-micro-saas-master
-  name: independent-developer-micro-saas-master
   name_zh: 独立开发微SaaS
   category: business
-  tags:
-  - independent
-  - developer
-  - micro
-  - 中文原生
+  tags: [independent, developer, micro, 中文原生]
   summary_zh: 一人做小而美SaaS产品的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/independent-developer-micro-saas-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill independent-developer-micro-saas-master
   added: '2026-12-24'
 - id: management-consulting-master
-  name: management-consulting-master
   name_zh: 管理咨询大师
   category: business
-  tags:
-  - management
-  - consulting
-  - master
-  - 中文原生
+  tags: [management, consulting, master, 中文原生]
   summary_zh: 结构化拆解商业问题与给方案的方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/management-consulting-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill management-consulting-master
   added: '2026-12-24'
 - id: gtm-positioning-strategy
-  name: gtm-positioning-strategy
   name_zh: GTM定位策略
   category: business
-  tags:
-  - gtm
-  - positioning
-  - strategy
-  - 官方
+  tags: [gtm, positioning, strategy, 官方]
   summary_zh: 产品上市定位与目标客群策略梳理
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/gtm-positioning-strategy
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill gtm-positioning-strategy
   added: '2026-12-24'
 - id: grill-me
-  name: grill-me
   name_zh: 追问式方案打磨
   category: business
-  tags:
-  - grill
+  tags: [grill]
   summary_zh: 被连续追问直到方案想透的决策辅助
   repo: mattpocock/skills
-  url: https://github.com/mattpocock/skills
   skill_path: skills/productivity/grill-me
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add mattpocock/skills --skill grill-me
   added: '2026-12-24'
 - id: seo-master
-  name: seo-master
   name_zh: SEO大师
   category: marketing
-  tags:
-  - seo
-  - master
-  - 中文原生
+  tags: [seo, master, 中文原生]
   summary_zh: 搜索引擎优化策略与执行的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/seo-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill seo-master
   added: '2026-12-24'
 - id: output
-  name: output
   name_zh: 产品营销大师
   category: marketing
-  tags:
-  - output
-  - 中文原生
+  tags: [output, 中文原生]
   summary_zh: 产品卖点、定价传播与增长的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/product-marketing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill output
   added: '2026-12-24'
 - id: short-video-ads-master
-  name: short-video-ads-master
   name_zh: 短视频投流大师
   category: marketing
-  tags:
-  - short
-  - video
-  - ads
-  - 中文原生
+  tags: [short, video, ads, 中文原生]
   summary_zh: 短视频广告素材与投放优化的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/short-video-ads-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill short-video-ads-master
   added: '2026-12-24'
 - id: google-ads-api-quickstart
-  name: google-ads-api-quickstart
   name_zh: Google Ads API入门
   category: marketing
-  tags:
-  - google
-  - ads
-  - api
-  - 官方
+  tags: [google, ads, api, 官方]
   summary_zh: 接入Google Ads API拉取与管理广告数据
   repo: google/skills
-  url: https://github.com/google/skills
   skill_path: skills/ads/google-ads-api-quickstart
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add google/skills --skill google-ads-api-quickstart
   added: '2026-12-24'
 - id: competitive-ads-extractor
-  name: competitive-ads-extractor
   name_zh: 竞品广告提取
   category: marketing
-  tags:
-  - competitive
-  - ads
-  - extractor
+  tags: [competitive, ads, extractor]
   summary_zh: 提取并分析竞品广告素材与打法
   repo: ComposioHQ/awesome-claude-skills
-  url: https://github.com/ComposioHQ/awesome-claude-skills
   skill_path: competitive-ads-extractor
   license: unknown
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add ComposioHQ/awesome-claude-skills --skill competitive-ads-extractor
   added: '2026-12-24'
   notes_zh: 仓库未见根目录许可证文件，商用前请向作者确认。
 - id: seo-growth-loop
   name: SEO Growth Loop
   name_zh: SEO增长循环
   category: marketing
-  tags:
-  - SEO Growth Loop
+  tags: [SEO Growth Loop]
   summary_zh: 把SEO做成持续迭代的增长闭环流程
   repo: agentskillexchange/skills
-  url: https://github.com/agentskillexchange/skills
   skill_path: skills/seo-growth-loop
   license: MIT
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add agentskillexchange/skills --skill SEO Growth Loop
   added: '2026-12-24'
 - id: cross-border-ecommerce-master
-  name: cross-border-ecommerce-master
   name_zh: 跨境电商大师
   category: ecommerce
-  tags:
-  - cross
-  - border
-  - ecommerce
-  - 中文原生
+  tags: [cross, border, ecommerce, 中文原生]
   summary_zh: 跨境选品、店铺与物流的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/cross-border-ecommerce-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill cross-border-ecommerce-master
   added: '2026-12-24'
 - id: amazon-operating-model-master
-  name: amazon-operating-model-master
   name_zh: 亚马逊运营大师
   category: ecommerce
-  tags:
-  - amazon
-  - operating
-  - model
-  - 中文原生
+  tags: [amazon, operating, model, 中文原生]
   summary_zh: 亚马逊店铺运营模型的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/amazon-operating-model-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill amazon-operating-model-master
   added: '2026-12-24'
 - id: douyin-live-commerce-master
-  name: douyin-live-commerce-master
   name_zh: 抖音直播电商大师
   category: ecommerce
-  tags:
-  - douyin
-  - live
-  - commerce
-  - 中文原生
+  tags: [douyin, live, commerce, 中文原生]
   summary_zh: 抖音直播带货选品与话术的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/douyin-live-commerce-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill douyin-live-commerce-master
   added: '2026-12-24'
 - id: ecommerce-copywriter
-  name: ecommerce-copywriter
   name_zh: 电商文案
   category: ecommerce
-  tags:
-  - ecommerce
-  - copywriter
-  - 中文原生
+  tags: [ecommerce, copywriter, 中文原生]
   summary_zh: 商品标题、详情页与卖点文案生成
   repo: anbeime/skill
-  url: https://github.com/anbeime/skill
   skill_path: skills/ecommerce-copywriter/ecommerce-copywriter
   license: CC-BY-NC-4.0
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anbeime/skill --skill ecommerce-copywriter
   added: '2026-12-24'
 - id: shopify-review-triage
-  name: shopify-review-triage
   name_zh: Shopify应用评价分诊
   category: ecommerce
-  tags:
-  - shopify
-  - review
-  - triage
-  - 官方
+  tags: [shopify, review, triage, 官方]
   summary_zh: 分类处理Shopify应用商店评价与低星反馈跟进
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/shopify-review-triage
   license: MIT
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add github/awesome-copilot --skill shopify-review-triage
   added: '2026-12-24'
 - id: pdf
-  name: pdf
   name_zh: PDF处理
   category: office
-  tags:
-  - pdf
-  - 官方
+  tags: [pdf, 官方]
   summary_zh: 读、合并、拆分、填表与OCR等PDF全套操作
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/pdf
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill pdf
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: docx
-  name: docx
   name_zh: Word文档处理
   category: office
-  tags:
-  - docx
-  - 官方
+  tags: [docx, 官方]
   summary_zh: 创建与编辑docx文档、批注与修订
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/docx
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill docx
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: pptx
-  name: pptx
   name_zh: PPT演示处理
   category: office
-  tags:
-  - pptx
-  - 官方
+  tags: [pptx, 官方]
   summary_zh: 创建与编辑pptx演示文稿
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/pptx
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill pptx
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: xlsx
-  name: xlsx
   name_zh: Excel表格处理
   category: office
-  tags:
-  - xlsx
-  - 官方
+  tags: [xlsx, 官方]
   summary_zh: 创建与编辑xlsx、公式与数据整理
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/xlsx
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add anthropics/skills --skill xlsx
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: internal-comms
-  name: internal-comms
   name_zh: 内部沟通写作
   category: office
-  tags:
-  - internal
-  - comms
-  - 官方
+  tags: [internal, comms, 官方]
   summary_zh: 写内部通知、更新与汇报等职场沟通文本
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/internal-comms
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill internal-comms
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: notion-meeting-intelligence
-  name: notion-meeting-intelligence
   name_zh: Notion会议筹备
   category: office
-  tags:
-  - notion
-  - meeting
-  - intelligence
-  - 官方
+  tags: [notion, meeting, intelligence, 官方]
   summary_zh: 结合Notion上下文准备会议材料与议程
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/notion-meeting-intelligence
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: needs-key
-  original: false
-  install: npx skills add openai/skills --skill notion-meeting-intelligence
   added: '2026-12-24'
 - id: meeting-minutes
-  name: meeting-minutes
   name_zh: 会议纪要
   category: office
-  tags:
-  - meeting
-  - minutes
-  - 官方
+  tags: [meeting, minutes, 官方]
   summary_zh: 把会议记录整理成结构化纪要与待办
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/meeting-minutes
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill meeting-minutes
   added: '2026-12-24'
 - id: teach
-  name: teach
   name_zh: 互动式教学
   category: education
-  tags:
-  - teach
+  tags: [teach]
   summary_zh: 把Agent当老师，互动式讲清一个主题
   repo: mattpocock/skills
-  url: https://github.com/mattpocock/skills
   skill_path: skills/productivity/teach
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add mattpocock/skills --skill teach
   added: '2026-12-24'
 - id: ai-adaptive-learning-master
-  name: ai-adaptive-learning-master
   name_zh: AI自适应学习大师
   category: education
-  tags:
-  - adaptive
-  - learning
-  - master
-  - 中文原生
+  tags: [adaptive, learning, master, 中文原生]
   summary_zh: 个性化学习路径与辅导系统的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/ai-adaptive-learning-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill ai-adaptive-learning-master
   added: '2026-12-24'
 - id: family-education-coaching-master
-  name: family-education-coaching-master
   name_zh: 家庭教育教练
   category: education
-  tags:
-  - family
-  - education
-  - coaching
-  - 中文原生
+  tags: [family, education, coaching, 中文原生]
   summary_zh: 亲子沟通与家庭教育的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/family-education-coaching-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill family-education-coaching-master
   added: '2026-12-24'
 - id: youth-coding-education-master
-  name: youth-coding-education-master
   name_zh: 青少年编程教育
   category: education
-  tags:
-  - youth
-  - coding
-  - education
-  - 中文原生
+  tags: [youth, coding, education, 中文原生]
   summary_zh: 少儿与青少年编程教学的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/youth-coding-education-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill youth-coding-education-master
   added: '2026-12-24'
 - id: exam-ready
-  name: exam-ready
   name_zh: 备考复习
   category: education
-  tags:
-  - exam
-  - ready
-  - 官方
+  tags: [exam, ready, 官方]
   summary_zh: 把学习材料变成备考计划与自测题
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/exam-ready
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add github/awesome-copilot --skill exam-ready
   added: '2026-12-24'
 - id: academy-guide
-  name: academy-guide
   name_zh: 学习路径向导
   category: education
-  tags:
-  - academy
-  - guide
-  - 官方
+  tags: [academy, guide, 官方]
   summary_zh: 为学习目标规划路径与资源的官方技能
   repo: anthropics/skills
-  url: https://github.com/anthropics/skills
   skill_path: skills/academy-guide
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add anthropics/skills --skill academy-guide
   added: '2026-12-24'
   notes_zh: 许可证以技能目录内 LICENSE.txt 为准。
 - id: summarizing-discharge-notes
-  name: summarizing-discharge-notes
   name_zh: 出院小结摘要
   category: medical
-  tags:
-  - summarizing
-  - discharge
-  - notes
+  tags: [summarizing, discharge, notes]
   summary_zh: 把出院记录整理成结构化摘要（文书辅助）
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/med/summarizing-discharge-notes
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill summarizing-discharge-notes
   added: '2026-12-24'
   notes_zh: 仅作信息整理与文书辅助，不构成诊疗建议，就医请遵医嘱。
 - id: managing-patient-education
-  name: managing-patient-education
   name_zh: 患者教育材料
   category: medical
-  tags:
-  - managing
-  - patient
-  - education
+  tags: [managing, patient, education]
   summary_zh: 整理面向患者的健康教育说明材料
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/med/managing-patient-education
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill managing-patient-education
   added: '2026-12-24'
   notes_zh: 仅作信息整理与文书辅助，不构成诊疗建议，就医请遵医嘱。
 - id: coding-medical-encounters
-  name: coding-medical-encounters
   name_zh: 医疗编码辅助
   category: medical
-  tags:
-  - coding
-  - medical
-  - encounters
+  tags: [coding, medical, encounters]
   summary_zh: 就诊记录的编码归类辅助（需人工复核）
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/med/coding-medical-encounters
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill coding-medical-encounters
   added: '2026-12-24'
   notes_zh: 仅作信息整理与文书辅助，不构成诊疗建议，就医请遵医嘱。
 - id: traditional-chinese-medicine-master
-  name: traditional-chinese-medicine-master
   name_zh: 中医大师
   category: medical
-  tags:
-  - traditional
-  - chinese
-  - medicine
-  - 中文原生
+  tags: [traditional, chinese, medicine, 中文原生]
   summary_zh: 中医理论与养生知识的中文方法论（非诊疗）
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/traditional-chinese-medicine-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add swaylq/master-skill --skill traditional-chinese-medicine-master
   added: '2026-12-24'
   notes_zh: 仅作信息整理与文书辅助，不构成诊疗建议，就医请遵医嘱。
 - id: clinical-workflow-shift-handoff-isbar
-  name: clinical-workflow-shift-handoff-isbar
   name_zh: 临床交班ISBAR
   category: medical
-  tags:
-  - clinical
-  - workflow
-  - shift
+  tags: [clinical, workflow, shift]
   summary_zh: 用ISBAR结构整理临床交接班信息
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/clinical-workflow-shift-handoff-isbar
   license: MIT
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill clinical-workflow-shift-handoff-isbar
   added: '2026-12-24'
   notes_zh: 仅作信息整理与文书辅助，不构成诊疗建议，就医请遵医嘱。
 - id: china-law-master
-  name: china-law-master
   name_zh: 中国法律大师
   category: legal
-  tags:
-  - china
-  - law
-  - master
-  - 中文原生
+  tags: [china, law, master, 中文原生]
   summary_zh: 中国法律知识与实务框架的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/china-law-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add swaylq/master-skill --skill china-law-master
   added: '2026-12-24'
   notes_zh: 仅作信息整理，不构成法律意见，重大事项请咨询执业律师。
 - id: legal-research-summary
-  name: legal-research-summary
   name_zh: 法律研究摘要
   category: legal
-  tags:
-  - legal
-  - research
-  - summary
+  tags: [legal, research, summary]
   summary_zh: 把法律检索结果整理成研究摘要
   repo: CaseMark/skills
-  url: https://github.com/CaseMark/skills
   skill_path: skills/legal/legal-research-summary
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add CaseMark/skills --skill legal-research-summary
   added: '2026-12-24'
   notes_zh: 仅作信息整理，不构成法律意见，重大事项请咨询执业律师。
 - id: contract-review
-  name: contract-review
   name_zh: 合同审查
   category: legal
-  tags:
-  - contract
-  - review
-  - 中文原生
+  tags: [contract, review, 中文原生]
   summary_zh: 逐条审查合同条款风险并给修改建议
   repo: anbeime/skill
-  url: https://github.com/anbeime/skill
   skill_path: skills/legal-assistant-skills-main/contract-review
   license: CC-BY-NC-4.0
   chinese: native
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add anbeime/skill --skill contract-review
   added: '2026-12-24'
   notes_zh: 仅作信息整理，不构成法律意见，重大事项请咨询执业律师。
 - id: contracts-ip-msa-redline-triage
-  name: contracts-ip-msa-redline-triage
   name_zh: MSA合同红线分诊
   category: legal
-  tags:
-  - contracts
-  - msa
-  - redline
+  tags: [contracts, msa, redline]
   summary_zh: 主服务协议修订意见的分类与优先级处理
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/contracts-ip-msa-redline-triage
   license: MIT
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill contracts-ip-msa-redline-triage
   added: '2026-12-24'
   notes_zh: 仅作信息整理，不构成法律意见，重大事项请咨询执业律师。
 - id: privacy-data-dsar-response-flow
-  name: privacy-data-dsar-response-flow
   name_zh: 数据主体请求响应
   category: legal
-  tags:
-  - privacy
-  - data
-  - dsar
+  tags: [privacy, data, dsar]
   summary_zh: GDPR等法规下个人数据请求的响应流程
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/privacy-data-dsar-response-flow
   license: MIT
   chinese: english
-  tested: false
   safety: high-risk
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill privacy-data-dsar-response-flow
   added: '2026-12-24'
   notes_zh: 仅作信息整理，不构成法律意见，重大事项请咨询执业律师。
 - id: research
-  name: research
   name_zh: 深度调研
   category: research
-  tags:
-  - research
+  tags: [research]
   summary_zh: 带出处地调研一个问题并沉淀成文档
   repo: mattpocock/skills
-  url: https://github.com/mattpocock/skills
   skill_path: skills/engineering/research
   license: MIT
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add mattpocock/skills --skill research
   added: '2026-12-24'
 - id: autoresearch
-  name: autoresearch
   name_zh: 自动研究
   category: research
-  tags:
-  - autoresearch
-  - 官方
+  tags: [autoresearch, 官方]
   summary_zh: 自动跑实验迭代的研究型Agent流程
   repo: github/awesome-copilot
-  url: https://github.com/github/awesome-copilot
   skill_path: skills/autoresearch
   license: MIT
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add github/awesome-copilot --skill autoresearch
   added: '2026-12-24'
 - id: academic-research-publishing-master
-  name: academic-research-publishing-master
   name_zh: 学术研究发表大师
   category: research
-  tags:
-  - academic
-  - research
-  - publishing
-  - 中文原生
+  tags: [academic, research, publishing, 中文原生]
   summary_zh: 论文选题、写作与投稿的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/academic-research-publishing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill academic-research-publishing-master
   added: '2026-12-24'
 - id: bioinformatics-seq-qc-pipeline
-  name: bioinformatics-seq-qc-pipeline
   name_zh: 测序质控流程
   category: research
-  tags:
-  - bioinformatics
-  - seq
-  - pipeline
+  tags: [bioinformatics, seq, pipeline]
   summary_zh: 生物信息测序数据质量控制流水线
   repo: aniruddhaadak80/skills
-  url: https://github.com/aniruddhaadak80/skills
   skill_path: skills/bioinformatics-seq-qc-pipeline
   license: MIT
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add aniruddhaadak80/skills --skill bioinformatics-seq-qc-pipeline
   added: '2026-12-24'
 - id: academic-paper-citation-network-mapper
   name: Academic Paper Citation Network Mapper
   name_zh: 论文引文网络
   category: research
-  tags:
-  - Academic Paper Citation Network Mapper
+  tags: [Academic Paper Citation Network Mapper]
   summary_zh: 梳理学术论文的引用关系网络
   repo: agentskillexchange/skills
-  url: https://github.com/agentskillexchange/skills
   skill_path: skills/academic-paper-citation-network-mapper
   license: MIT
   chinese: english
-  tested: false
   safety: needs-network
-  original: false
-  install: npx skills add agentskillexchange/skills --skill Academic Paper Citation Network Mapper
   added: '2026-12-24'
 - id: jupyter-notebook
-  name: jupyter-notebook
   name_zh: Jupyter笔记本
   category: research
-  tags:
-  - jupyter
-  - notebook
-  - 官方
+  tags: [jupyter, notebook, 官方]
   summary_zh: 创建与整理数据分析用的Jupyter笔记本
   repo: openai/skills
-  url: https://github.com/openai/skills
   skill_path: skills/.curated/jupyter-notebook
   license: Apache-2.0
   chinese: english
-  tested: false
   safety: with-scripts
-  original: false
-  install: npx skills add openai/skills --skill jupyter-notebook
   added: '2026-12-24'
 - id: zh-readme
-  name: zh-readme
   name_zh: 中文README生成
   category: chinese-life
-  tags:
-  - readme
-  - 中文原生
+  tags: [readme, 中文原生]
   summary_zh: 为开源项目生成规范的中文README
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/zh-readme
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill zh-readme
   added: '2026-12-24'
 - id: zh-docgen
-  name: zh-docgen
   name_zh: 中文文档生成
   category: chinese-life
-  tags:
-  - docgen
-  - 中文原生
+  tags: [docgen, 中文原生]
   summary_zh: 为代码与项目生成中文技术文档
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/zh-docgen
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill zh-docgen
   added: '2026-12-24'
 - id: skill-translator
-  name: skill-translator
   name_zh: 技能汉化翻译
   category: chinese-life
-  tags:
-  - skill
-  - translator
-  - 中文原生
+  tags: [skill, translator, 中文原生]
   summary_zh: 把英文技能翻译改造成中文版
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/skill-translator
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
   added: '2026-12-24'
 - id: i18n-helper
-  name: i18n-helper
   name_zh: 国际化助手
   category: chinese-life
-  tags:
-  - i18n
-  - helper
-  - 中文原生
+  tags: [i18n, helper, 中文原生]
   summary_zh: 项目多语言文案抽取与翻译辅助
   repo: laolaoshiren/claude-code-skills-zh
-  url: https://github.com/laolaoshiren/claude-code-skills-zh
   skill_path: skills/i18n-helper
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add laolaoshiren/claude-code-skills-zh --skill i18n-helper
   added: '2026-12-24'
 - id: china-icp-filing-master
-  name: china-icp-filing-master
   name_zh: ICP备案大师
   category: chinese-life
-  tags:
-  - china
-  - icp
-  - filing
-  - 中文原生
+  tags: [china, icp, filing, 中文原生]
   summary_zh: 国内网站ICP备案流程与材料的中文指南
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/china-icp-filing-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill china-icp-filing-master
   added: '2026-12-24'
 - id: civil-service-exam-prep-master
-  name: civil-service-exam-prep-master
   name_zh: 公务员考试备考
   category: chinese-life
-  tags:
-  - civil
-  - service
-  - exam
-  - 中文原生
+  tags: [civil, service, exam, 中文原生]
   summary_zh: 公务员考试备考规划的中文方法论
   repo: swaylq/master-skill
-  url: https://github.com/swaylq/master-skill
   skill_path: prototypes/civil-service-exam-prep-master/output
   license: MIT
   chinese: native
-  tested: false
   safety: prompt-only
-  original: false
-  install: npx skills add swaylq/master-skill --skill civil-service-exam-prep-master
   added: '2026-12-24'
 - id: awesome-agent-skills
-  name: awesome-agent-skills
   name_zh: Agent技能大合集（英文）
   category: ai-agent
-  tags:
-  - 合集
-  - 清单
+  tags: [合集, 清单]
   summary_zh: 英文头部技能合集清单，适合发现新技能再回源仓库安装
   repo: VoltAgent/awesome-agent-skills
-  url: https://github.com/VoltAgent/awesome-agent-skills
   skill_path: ''
   license: MIT
   chinese: english
-  tested: false
   safety: prompt-only
-  original: false
   install: 合集仓库：浏览挑选后用 npx skills add <来源仓库> --skill <技能名> 安装
   added: '2026-12-24'
   notes_zh: 合集类条目，仓库本身为清单而非单个技能。
 - id: awesome-agent-skills-zh
-  name: awesome-agent-skills-zh
   name_zh: Agent技能合集（中文整理）
   category: ai-agent
-  tags:
-  - 合集
-  - 清单
+  tags: [合集, 清单]
   summary_zh: 中文整理的Agent技能清单，适合中文用户按图索骥
   repo: JackyST0/awesome-agent-skills
-  url: https://github.com/JackyST0/awesome-agent-skills
   skill_path: ''
   license: CC0-1.0
   chinese: partial
-  tested: false
   safety: prompt-only
-  original: false
   install: 合集仓库：浏览挑选后用 npx skills add <来源仓库> --skill <技能名> 安装
   added: '2026-12-24'
   notes_zh: 合集类条目，仓库本身为清单而非单个技能。
+- id: api-tester
+  name_zh: 接口测试生成
+  category: dev
+  tags: [API, 接口测试, 契约测试]
+  summary_zh: 依据OpenAPI与路由实现生成并验证接口测试，适合后端开发者补回归用例
+  repo: laolaoshiren/claude-code-skills-zh
+  skill_path: skills/api-tester
+  license: MIT
+  chinese: native
+  safety: needs-network
+  added: '2026-12-25'
+- id: refactor-advisor
+  name_zh: 存量代码重构顾问
+  category: dev
+  tags: [重构, 技术债, 代码质量]
+  summary_zh: 只读扫描坏味道与耦合热点，输出可分阶段验证的中文重构方案
+  repo: laolaoshiren/claude-code-skills-zh
+  skill_path: skills/refactor-advisor
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: error-translator
+  name_zh: 报错翻译排障
+  category: dev
+  tags: [报错, 排障, 中文解释]
+  summary_zh: 把英文报错与堆栈译成中文，解释根因并给出可执行修复步骤
+  repo: laolaoshiren/claude-code-skills-zh
+  skill_path: skills/error-translator
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: code-simplification
+  name_zh: 代码简化
+  category: dev
+  tags: [重构, 可读性, 代码质量]
+  summary_zh: 在不改变行为前提下简化难读代码，适合维护存量模块的开发者
+  repo: addyosmani/agent-skills
+  skill_path: skills/code-simplification
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: debugging-and-error-recovery
+  name_zh: 系统化调试与恢复
+  category: dev
+  tags: [调试, 根因分析, 故障恢复]
+  summary_zh: 测试或构建失败时系统定位根因并最小修复，适合日常排障
+  repo: addyosmani/agent-skills
+  skill_path: skills/debugging-and-error-recovery
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: codebase-design
+  name_zh: 代码库模块设计
+  category: dev
+  tags: [模块设计, 架构, 可测试性]
+  summary_zh: 用深模块词汇设计或改进模块接口，适合做架构拆分的工程师
+  repo: mattpocock/skills
+  skill_path: skills/engineering/codebase-design
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: playwright
+  name_zh: Playwright浏览器自动化
+  category: dev
+  tags: [Playwright, 浏览器自动化, UI测试]
+  summary_zh: 从终端驱动真实浏览器做导航、填表、截图与UI流程调试
+  repo: openai/skills
+  skill_path: skills/.curated/playwright
+  license: Apache-2.0
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: subagent-driven-development
+  name_zh: 子智能体驱动开发
+  category: ai-agent
+  tags: [子智能体, 任务拆分, 编码Agent]
+  summary_zh: 把实现计划拆给子智能体并行执行与复审，适合多任务编码项目
+  repo: obra/superpowers
+  skill_path: skills/subagent-driven-development
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: writing-skills
+  name_zh: 技能编写与验证
+  category: ai-agent
+  tags: [Skill编写, Agent技能, 验证]
+  summary_zh: 创建、修改并验证Agent技能是否可用，适合技能作者与维护者
+  repo: obra/superpowers
+  skill_path: skills/writing-skills
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: executing-plans
+  name_zh: 计划执行
+  category: ai-agent
+  tags: [计划执行, 编码Agent, 任务管理]
+  summary_zh: 无子智能体时按实现计划逐步落地，适合单Agent执行长任务
+  repo: obra/superpowers
+  skill_path: skills/executing-plans
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: spec-driven-development
+  name_zh: 规格驱动开发
+  category: ai-agent
+  tags: [规格, PRD, 需求拆解]
+  summary_zh: 编码前先写清规格与范围再拆能力模块，适合新项目与大功能
+  repo: addyosmani/agent-skills
+  skill_path: skills/spec-driven-development
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: rag-implementation
+  name_zh: RAG系统实现
+  category: ai-agent
+  tags: [RAG, 向量检索, 知识库问答]
+  summary_zh: 用向量库与语义检索搭建知识问答，适合做文档问答的AI工程师
+  repo: wshobson/agents
+  skill_path: plugins/llm-application-dev/skills/rag-implementation
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: llm-evaluation
+  name_zh: LLM应用评估
+  category: ai-agent
+  tags: [LLM评估, 基准测试, 质量度量]
+  summary_zh: 用自动指标、人工反馈与基准评估LLM应用质量，适合AI产品团队
+  repo: wshobson/agents
+  skill_path: plugins/llm-application-dev/skills/llm-evaluation
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: agentic-eval
+  name_zh: Agent输出评估优化
+  category: ai-agent
+  tags: [Agent评估, LLM裁判, 迭代优化]
+  summary_zh: 用自评、评分量表与评估器流水线提升Agent输出质量
+  repo: github/awesome-copilot
+  skill_path: skills/agentic-eval
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: data-quality-auditor
+  name_zh: 数据质量审计
+  category: data
+  tags: [数据质量, 数据画像, 异常检测]
+  summary_zh: 分析或训练前画像数据集，查缺失与异常并给出修复计划
+  repo: alirezarezvani/claude-skills
+  skill_path: engineering/data-quality-auditor/skills/data-quality-auditor
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: dbt-transformation-patterns
+  name_zh: dbt数据转换模式
+  category: data
+  tags: [dbt, 分析工程, 数据建模]
+  summary_zh: 组织dbt模型、测试与增量策略，适合分析工程师建数据转换
+  repo: wshobson/agents
+  skill_path: plugins/data-engineering/skills/dbt-transformation-patterns
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: airflow-dag-patterns
+  name_zh: Airflow DAG模式
+  category: data
+  tags: [Airflow, 数据管道, 任务调度]
+  summary_zh: 编写生产级Airflow DAG与传感器，适合编排批处理数据管道
+  repo: wshobson/agents
+  skill_path: plugins/data-engineering/skills/airflow-dag-patterns
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: postgresql-optimization
+  name_zh: PostgreSQL优化
+  category: data
+  tags: [PostgreSQL, JSONB, 全文检索]
+  summary_zh: 用好JSONB、数组、窗口函数等PG特性，适合PostgreSQL开发者
+  repo: github/awesome-copilot
+  skill_path: skills/postgresql-optimization
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: db-migrator
+  name_zh: 数据库迁移助手
+  category: data
+  tags: [数据库迁移, Schema, 回滚]
+  summary_zh: 对比Schema变更生成可审查迁移与回滚方案，评估大表锁表风险
+  repo: laolaoshiren/claude-code-skills-zh
+  skill_path: skills/db-migrator
+  license: MIT
+  chinese: native
+  safety: with-scripts
+  added: '2026-12-25'
+- id: datalineage-summary
+  name_zh: 数据血缘汇总
+  category: data
+  tags: [数据血缘, BigQuery, 数据溯源]
+  summary_zh: 汇总Google Cloud数据血缘上下游，生成报告助查数据质量问题
+  repo: google/skills
+  skill_path: skills/cloud/datalineage-summary
+  license: Apache-2.0
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: dataset-health-check
+  name: exploratory-analysis-dataset-health-check
+  name_zh: 数据集健康检查
+  category: data
+  tags: [探索性分析, 数据画像, 泄漏检查]
+  summary_zh: 信任结论前先查分布、缺失、泄漏风险与单位合理性
+  repo: aniruddhaadak80/skills
+  skill_path: skills/exploratory-analysis-dataset-health-check
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: gh-fix-ci
+  name_zh: GitHub CI修复
+  category: devops
+  tags: [GitHub Actions, CI, 故障排查]
+  summary_zh: 用gh查看PR检查与日志定位CI失败，经确认后再实施修复
+  repo: openai/skills
+  skill_path: skills/.curated/gh-fix-ci
+  license: Apache-2.0
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: netlify-deploy
+  name_zh: Netlify部署
+  category: devops
+  tags: [Netlify, 部署, 静态站点]
+  summary_zh: 用Netlify CLI部署预览与生产站点，适合前端项目上线
+  repo: openai/skills
+  skill_path: skills/.curated/netlify-deploy
+  license: Apache-2.0
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: deployment-pipeline-design
+  name_zh: 部署流水线设计
+  category: devops
+  tags: [CI/CD, 金丝雀发布, 流水线]
+  summary_zh: 设计带审批门与安全检查的多阶段流水线，支持零停机发布
+  repo: wshobson/agents
+  skill_path: plugins/cicd-automation/skills/deployment-pipeline-design
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: gitops-workflow
+  name_zh: GitOps工作流
+  category: devops
+  tags: [GitOps, ArgoCD, Kubernetes]
+  summary_zh: 用ArgoCD或Flux做声明式K8s持续对账部署，适合平台工程师
+  repo: wshobson/agents
+  skill_path: plugins/kubernetes-operations/skills/gitops-workflow
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: docker-development
+  name_zh: Docker开发审查
+  category: devops
+  tags: [Docker, Dockerfile, Compose]
+  summary_zh: 编写优化并审查Dockerfile与Compose，查层缓存、体积与安全
+  repo: alirezarezvani/claude-skills
+  skill_path: engineering/docker-development/skills/docker-development
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: google-cicd-pipeline-design
+  name_zh: Google Cloud CI/CD设计
+  category: devops
+  tags: [GCP, CI/CD, 流水线设计]
+  summary_zh: 按最佳实践设计Google Cloud CI/CD流水线，适合GCP团队
+  repo: google/skills
+  skill_path: skills/cloud/google-cicd-pipeline-design
+  license: Apache-2.0
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: env-manager
+  name_zh: 环境变量安全管理
+  category: devops
+  tags: [环境变量, .env, 密钥防护]
+  summary_zh: 只读扫描.env与源码引用，生成脱敏模板并查密钥泄漏风险
+  repo: laolaoshiren/claude-code-skills-zh
+  skill_path: skills/env-manager
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: security-ownership-map
+  name_zh: 安全责任归属图
+  category: security
+  tags: [代码归属, 巴士因子, 安全审计]
+  summary_zh: 分析git历史建人员到敏感文件归属图，找无人维护的安全热点
+  repo: openai/skills
+  skill_path: skills/.curated/security-ownership-map
+  license: Apache-2.0
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: security-review
+  name_zh: 代码安全审查
+  category: security
+  tags: [安全审查, 漏洞扫描, 注入防护]
+  summary_zh: 追踪数据流查注入、越权、密钥暴露等问题，适合上线前自查
+  repo: github/awesome-copilot
+  skill_path: skills/security-review
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: mcp-security-audit
+  name_zh: MCP配置安全审计
+  category: security
+  tags: [MCP, 供应链, 配置审计]
+  summary_zh: 审计.mcp.json的硬编码密钥、注入与未锁定依赖等风险
+  repo: github/awesome-copilot
+  skill_path: skills/mcp-security-audit
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: sast-configuration
+  name_zh: SAST静态扫描配置
+  category: security
+  tags: [SAST, DevSecOps, 漏洞检测]
+  summary_zh: 配置静态应用安全测试工具，自动化检出代码漏洞
+  repo: wshobson/agents
+  skill_path: plugins/security-scanning/skills/sast-configuration
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: k8s-security-policies
+  name_zh: Kubernetes安全策略
+  category: security
+  tags: [Kubernetes, RBAC, 网络策略]
+  summary_zh: 落地NetworkPolicy、Pod安全标准与RBAC，适合加固生产集群
+  repo: wshobson/agents
+  skill_path: plugins/kubernetes-operations/skills/k8s-security-policies
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: secrets-hygiene
+  name: application-security-secrets-hygiene
+  name_zh: 密钥卫生管理
+  category: security
+  tags: [密钥管理, 轮换, 泄漏响应]
+  summary_zh: 规范凭据生成、存储、轮换与泄漏处置，适合应用安全负责人
+  repo: aniruddhaadak80/skills
+  skill_path: skills/application-security-secrets-hygiene
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: skill-security-auditor
+  name_zh: 技能安全审计
+  category: security
+  tags: [Skill安全, 提示注入, 供应链]
+  summary_zh: 安装第三方技能前扫描脚本与文档，查外泄与危险调用
+  repo: alirezarezvani/claude-skills
+  skill_path: engineering/skills/skill-security-auditor
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: algorithmic-art
+  name_zh: 算法生成艺术
+  category: design
+  tags: [生成艺术, p5.js, 粒子系统]
+  summary_zh: 用p5.js种子随机与参数探索创作原创算法艺术与流场作品
+  repo: anthropics/skills
+  skill_path: skills/algorithmic-art
+  license: Apache-2.0
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: web-artifacts-builder
+  name_zh: Web交互作品构建
+  category: design
+  tags: [React, Tailwind, shadcn/ui]
+  summary_zh: 用React与shadcn/ui构建多组件交互式HTML作品
+  repo: anthropics/skills
+  skill_path: skills/web-artifacts-builder
+  license: Apache-2.0
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: figma-implement-design
+  name_zh: Figma设计稿转代码
+  category: design
+  tags: [Figma, 设计转代码, UI实现]
+  summary_zh: 把Figma设计稿1:1还原为生产级应用代码，适合前端工程师
+  repo: openai/skills
+  skill_path: skills/.curated/figma-implement-design
+  license: Apache-2.0
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: figma-create-design-system-rules
+  name_zh: 设计系统规则生成
+  category: design
+  tags: [Figma, 设计系统, 规范]
+  summary_zh: 为代码库生成Figma转代码的设计系统规则，需连接Figma MCP
+  repo: openai/skills
+  skill_path: skills/.curated/figma-create-design-system-rules
+  license: Apache-2.0
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: vercel-composition-patterns
+  name_zh: React组合模式
+  category: design
+  tags: [React, 组件设计, 组合模式]
+  summary_zh: 用复合组件等组合模式重构布尔属性泛滥的组件库API
+  repo: vercel-labs/agent-skills
+  skill_path: skills/composition-patterns
+  license: unknown
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: frontend-ui-engineering
+  name_zh: 前端UI工程
+  category: design
+  tags: [前端UI, 无障碍, 响应式]
+  summary_zh: 构建生产级、无障碍、响应式的用户界面，避免AI感套版
+  repo: addyosmani/agent-skills
+  skill_path: skills/frontend-ui-engineering
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: vercel-react-view-transitions
+  name_zh: React视图转场动画
+  category: design
+  tags: [React, 转场动画, View Transition]
+  summary_zh: 用View Transition API实现页面与列表的原生感平滑动画
+  repo: vercel-labs/agent-skills
+  skill_path: skills/react-view-transitions
+  license: unknown
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: scriptwriting-master
+  name_zh: 影视编剧大师
+  category: writing
+  tags: [编剧, 剧本, 故事结构, 对白]
+  summary_zh: 电影电视剧本的完整编剧法：三幕结构、人物弧光、对白潜台词与分集大纲
+  repo: swaylq/master-skill
+  skill_path: prototypes/scriptwriting-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: writing-beats
+  name_zh: 写作节拍编排
+  category: writing
+  tags: [写作, 叙事节拍, 素材编排]
+  summary_zh: 把原始素材编排成节拍推进的叙事旅程，先界定术语再落笔
+  repo: mattpocock/skills
+  skill_path: skills/in-progress/writing-beats
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: writing-fragments
+  name_zh: 碎片素材挖掘
+  category: writing
+  tags: [写作, 素材, 灵感碎片]
+  summary_zh: 不设结构先挖掘原始写作碎片，为文章积累可用的素材矿
+  repo: mattpocock/skills
+  skill_path: skills/in-progress/writing-fragments
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: writing-shape
+  name_zh: 文章塑形
+  category: writing
+  tags: [写作, 文章, 逐段打磨]
+  summary_zh: 把原始素材逐段塑形成完整文章，边写边打磨每个段落
+  repo: mattpocock/skills
+  skill_path: skills/in-progress/writing-shape
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: copywriting
+  name_zh: 营销文案写作
+  category: writing
+  tags: [文案, 标题, 落地页, CTA]
+  summary_zh: 写标题、标语、CTA与落地页文案，先用脚本给候选标题打分
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/copywriting
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: copy-editing
+  name_zh: 文案编辑润色
+  category: writing
+  tags: [文案, 润色, 校对, 去AI腔]
+  summary_zh: 分轮精修营销文案的清晰度、语气与可读性，并检测AI腔
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/copy-editing
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: make-blog-post
+  name_zh: 代码转博客
+  category: writing
+  tags: [博客, 技术写作, 教程]
+  summary_zh: 把本轮写的代码按作者文风转成博客教程，草稿批准后才落文件
+  repo: github/awesome-copilot
+  skill_path: skills/make-blog-post
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: clean-chinese-ai-writing
+  name: clean-chinese-ai-sounding-writing-with-shuorenhua
+  name_zh: 中文去AI腔（说人话）
+  category: writing
+  tags: [中文写作, 去AI味, 改写]
+  summary_zh: 改写中文草稿去掉AI腔，保留事实、数字、命令与责任归属
+  repo: agentskillexchange/skills
+  skill_path: skills/clean-chinese-ai-sounding-writing-with-shuorenhua
+  license: MIT
+  chinese: partial
+  safety: prompt-only
+  added: '2026-12-25'
+- id: xiaohongshu-ai-creator-master
+  name_zh: 小红书AI赛道博主
+  category: media
+  tags: [小红书, AI赛道, 自媒体, 变现]
+  summary_zh: 在小红书做AI赛道内容：选题、封面标题、正文结构与起号变现
+  repo: swaylq/master-skill
+  skill_path: prototypes/xiaohongshu-ai-creator-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: twitter-cn-ai-creator-master
+  name_zh: 推特中文圈AI博主
+  category: media
+  tags: [X推特, 中文圈, AI自媒体, thread]
+  summary_zh: 在X中文圈做AI内容：推文与长thread写法、信息差选题与涨粉
+  repo: swaylq/master-skill
+  skill_path: prototypes/twitter-cn-ai-creator-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: private-domain-ops-master
+  name_zh: 微信私域运营
+  category: media
+  tags: [私域, 企业微信, 社群, 公众号]
+  summary_zh: 企微、公众号、视频号与社群全链路私域操盘：引流沉淀到复购裂变
+  repo: swaylq/master-skill
+  skill_path: prototypes/private-domain-ops-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: youtube-full
+  name_zh: YouTube内容抓取
+  category: media
+  tags: [YouTube, 字幕抓取, 频道监控]
+  summary_zh: 免key抓YouTube字幕、搜视频与频道，并监控新上传更新
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/youtube-full
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: social-media-manager
+  name_zh: 社媒运营规划
+  category: media
+  tags: [社媒运营, 内容日历, 涨粉]
+  summary_zh: 规划社媒策略、内容日历与涨粉节奏，脚本生成排期表
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/social-media-manager
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: linkedin-post-formatter
+  name_zh: LinkedIn帖子排版
+  category: media
+  tags: [LinkedIn, 帖子排版, 个人品牌]
+  summary_zh: 用Unicode加粗与分隔结构排版LinkedIn帖子，提升可读与互动
+  repo: github/awesome-copilot
+  skill_path: skills/linkedin-post-formatter
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: tiktok-hook-script
+  name: script-spoken-text-and-visual-tiktok-hooks-with-tiktok-skills
+  name_zh: TikTok钩子脚本
+  category: media
+  tags: [TikTok, 短视频钩子, 口播脚本]
+  summary_zh: 把一个视频想法写成可直接拍的开头：口播词、屏幕字与首帧画面
+  repo: agentskillexchange/skills
+  skill_path: skills/script-spoken-text-and-visual-tiktok-hooks-with-tiktok-skills
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: substack-draft-formatter
+  name: format-plain-text-drafts-for-clean-substack-paste
+  name_zh: Substack草稿排版
+  category: media
+  tags: [Substack, Newsletter, 排版]
+  summary_zh: 把纯文本草稿转成可直接粘贴的Substack HTML，保留标题与列表
+  repo: agentskillexchange/skills
+  skill_path: skills/format-plain-text-drafts-for-clean-substack-paste
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: podcast-rss-feed-builder
+  name_zh: 播客RSS生成
+  category: media
+  tags: [播客, RSS, Apple Podcasts]
+  summary_zh: 生成并校验符合Apple与Spotify规范的播客RSS订阅源
+  repo: agentskillexchange/skills
+  skill_path: skills/podcast-rss-feed-builder
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: openai-speech
+  name: speech
+  name_zh: OpenAI语音合成
+  category: video
+  tags: [配音, TTS, 旁白]
+  summary_zh: 用OpenAI音频API做旁白配音与批量语音生成，内置多种音色
+  repo: openai/skills
+  skill_path: skills/.curated/speech
+  license: Apache-2.0
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: speech-to-text-master
+  name_zh: 语音转文字大师
+  category: video
+  tags: [ASR, 语音识别, 选型]
+  summary_zh: ASR选型与集成指南：云API与端侧模型在准确率、延迟、成本间权衡
+  repo: swaylq/master-skill
+  skill_path: prototypes/speech-to-text-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: video-director
+  name_zh: 视频导演流水线
+  category: video
+  tags: [视频制作, 预演, 成片]
+  summary_zh: 从一句话想法到成片MP4：定规格、节拍表、动画预演与合成质检
+  repo: alirezarezvani/claude-skills
+  skill_path: video/skills/video-director
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: video-beat-board
+  name_zh: 视频节拍表
+  category: video
+  tags: [分镜, 脚本计时, 口播]
+  summary_zh: 把视频脚本按语速计时成镜头表，超时直接算出要删多少字
+  repo: alirezarezvani/claude-skills
+  skill_path: video/skills/video-beat-board
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: chinese-video-recap
+  name: produce-chinese-video-recaps-with-video-recap-skills
+  name_zh: 中文视频解说
+  category: video
+  tags: [视频解说, 剪映草稿, 中文配音]
+  summary_zh: 把源视频做成中文解说：场景理解、写稿、配音、字幕与剪映草稿
+  repo: agentskillexchange/skills
+  skill_path: skills/produce-chinese-video-recaps-with-video-recap-skills
+  license: MIT
+  chinese: partial
+  safety: needs-key
+  added: '2026-12-25'
+- id: whisper-subtitle-generator
+  name_zh: Whisper字幕生成
+  category: video
+  tags: [字幕, Whisper, SRT]
+  summary_zh: 用Whisper生成带词级时间戳的字幕，输出SRT、VTT与ASS
+  repo: agentskillexchange/skills
+  skill_path: skills/whisper-subtitle-generator
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: caption-qa
+  name_zh: 字幕质检
+  category: video
+  tags: [字幕, 质检, Netflix标准]
+  summary_zh: 按Netflix与BBC标准检查字幕阅读速度、行长与间隔，并修时轴
+  repo: github/awesome-copilot
+  skill_path: skills/caption-qa
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: godot-gdscript-patterns
+  name_zh: Godot GDScript模式
+  category: game
+  tags: [Godot, GDScript, 状态机]
+  summary_zh: Godot 4的GDScript实战模式：信号、场景、状态机与性能优化
+  repo: wshobson/agents
+  skill_path: plugins/game-development/skills/godot-gdscript-patterns
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: unity-ecs-patterns
+  name_zh: Unity ECS模式
+  category: game
+  tags: [Unity, ECS, DOTS]
+  summary_zh: Unity ECS与DOTS、Jobs、Burst的高性能数据导向游戏开发
+  repo: wshobson/agents
+  skill_path: plugins/game-development/skills/unity-ecs-patterns
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: game-universe-studio
+  name_zh: 浏览器游戏工作室
+  category: game
+  tags: [浏览器游戏, WebGL, 精灵图, 音效]
+  summary_zh: 做Canvas/WebGL浏览器游戏原型，含角色设定图、精灵与程序化音效
+  repo: alirezarezvani/claude-skills
+  skill_path: engineering/skills/game-universe-studio
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: game-vertical-slice
+  name: playbook-game-interactive-vertical-slice
+  name_zh: 游戏垂直切片
+  category: game
+  tags: [垂直切片, 原型验证, 玩法]
+  summary_zh: 用一分钟可玩切片先验证乐趣、预算与管线，再投入完整制作
+  repo: aniruddhaadak80/skills
+  skill_path: skills/playbook-game-interactive-vertical-slice
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: game-community-moderation
+  name_zh: 游戏社区治理
+  category: game
+  tags: [社区运营, 玩家治理, 申诉]
+  summary_zh: 玩家论坛与游戏内聊天的规则、梯度执法与申诉体系设计
+  repo: aniruddhaadak80/skills
+  skill_path: skills/game-community-moderation
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: aseprite-pixel-art
+  name: create-and-review-pixel-art-in-aseprite-with-ai-artist
+  name_zh: Aseprite像素画
+  category: game
+  tags: [像素画, Aseprite, 精灵动画]
+  summary_zh: 连接打开的Aseprite窗口，让智能体绘制、动画并导出像素画
+  repo: agentskillexchange/skills
+  skill_path: skills/create-and-review-pixel-art-in-aseprite-with-ai-artist
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: novel-to-game
+  name: turn-source-novels-into-playable-games-with-noveltogame
+  name_zh: 小说改游戏
+  category: game
+  tags: [小说改编, 游戏生成, 世界观]
+  summary_zh: 把小说分阶段改成可玩游戏：概念筛选、世界与美术方向、实现验证
+  repo: agentskillexchange/skills
+  skill_path: skills/turn-source-novels-into-playable-games-with-noveltogame
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: slang-shader-engineer
+  name_zh: Slang着色器
+  category: game
+  tags: [着色器, Shader, GPU]
+  summary_zh: 编写与审查Slang着色器，跨编译到HLSL、GLSL、Metal与CUDA
+  repo: github/awesome-copilot
+  skill_path: skills/slang-shader-engineer
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: notion-knowledge-capture
+  name_zh: Notion知识沉淀
+  category: office
+  tags: [Notion, 知识库, 会议纪要]
+  summary_zh: 把对话与决策整理成结构化Notion页面：维基、操作指南与FAQ
+  repo: openai/skills
+  skill_path: skills/.curated/notion-knowledge-capture
+  license: Apache-2.0
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: email-drafter
+  name_zh: 邮件起草
+  category: office
+  tags: [邮件, 写作风格, WorkIQ]
+  summary_zh: 分析你已发邮件的语气与结构，按个人文风起草与润色工作邮件
+  repo: github/awesome-copilot
+  skill_path: skills/email-drafter
+  license: MIT
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: inbox-triage
+  name_zh: 收件箱分诊
+  category: office
+  tags: [邮箱, 收件箱, 回复草稿]
+  summary_zh: 分类处理收件箱邮件并起草回复（只起草不发送），附处理报告
+  repo: alirezarezvani/claude-skills
+  skill_path: productivity/email/skills/inbox-triage
+  license: MIT
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: meetings
+  name_zh: 会议效率
+  category: office
+  tags: [会议, 议程, 行动项]
+  summary_zh: 先算会议成本决定开不开，再做限时议程并提取带责任人的行动项
+  repo: alirezarezvani/claude-skills
+  skill_path: productivity/meetings/skills/meetings
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: md-slides
+  name_zh: Markdown幻灯片
+  category: office
+  tags: [幻灯片, Markdown, 演示]
+  summary_zh: 把Markdown变成单文件HTML幻灯片，支持键盘翻页与打印PDF
+  repo: alirezarezvani/claude-skills
+  skill_path: markdown-html/skills/md-slides
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: convert-excel-to-md
+  name_zh: Excel转Markdown
+  category: office
+  tags: [Excel, 表格, Markdown]
+  summary_zh: 用自带脚本把xlsx转成Markdown，便于准确分析、汇总与检索
+  repo: github/awesome-copilot
+  skill_path: skills/convert-excel-to-md
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: meeting-insights-analyzer
+  name_zh: 会议洞察分析
+  category: office
+  tags: [会议, 沟通分析, 复盘]
+  summary_zh: 分析会议转录中的沟通模式：回避冲突、口头禅与倾听机会
+  repo: ComposioHQ/awesome-claude-skills
+  skill_path: meeting-insights-analyzer
+  license: unknown
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: job-hunting-coach-master
+  name_zh: 求职面试教练
+  category: chinese-life
+  tags: [求职, 面试, 简历, 谈薪]
+  summary_zh: 求职定位、简历ATS优化、行为面试与谈薪，兼顾国内与海外生态
+  repo: swaylq/master-skill
+  skill_path: prototypes/job-hunting-coach-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: study-abroad-consulting-master
+  name_zh: 留学咨询规划
+  category: chinese-life
+  tags: [留学, 选校, 申请文书]
+  summary_zh: 留学选校、文书与申请规划的咨询方法与工具栈
+  repo: swaylq/master-skill
+  skill_path: prototypes/study-abroad-consulting-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: insurance-broker-cn-master
+  name_zh: 中国保险经纪
+  category: chinese-life
+  tags: [保险, 保单方案, 中国]
+  summary_zh: 中国保险经纪与代理人的保单方案设计与从业方法
+  repo: swaylq/master-skill
+  skill_path: prototypes/insurance-broker-cn-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: photography-master
+  name_zh: 摄影大师
+  category: chinese-life
+  tags: [摄影, 构图, 后期]
+  summary_zh: 从看光构图到拍摄后期的摄影全流程，覆盖商业、人像与纪实
+  repo: swaylq/master-skill
+  skill_path: prototypes/photography-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: negotiation-master
+  name_zh: 谈判议价大师
+  category: chinese-life
+  tags: [谈判, 议价, 谈薪]
+  summary_zh: 把利益分歧谈成双方愿签愿执行的协议：谈薪、采购与合同议价
+  repo: swaylq/master-skill
+  skill_path: prototypes/negotiation-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: china-rail-12306
+  name: compare-chinese-rail-itineraries-seat-availability-12306-mcp
+  name_zh: 12306火车查询
+  category: chinese-life
+  tags: ['12306', 火车票, 出行]
+  summary_zh: 通过12306 MCP比较直达与中转车次，返回带余票的出行短名单
+  repo: agentskillexchange/skills
+  skill_path: skills/compare-chinese-rail-itineraries-seat-availability-12306-mcp
+  license: MIT
+  chinese: partial
+  safety: needs-network
+  added: '2026-12-25'
+- id: analyzing-financial-ratios
+  name_zh: 财务比率分析
+  category: finance
+  tags: [财报分析, 同业对标, 流动性]
+  summary_zh: 计算流动性、盈利、杠杆与效率比率并做同业对标，信息整理非投资建议。
+  repo: CaseMark/skills
+  skill_path: skills/finance/analyzing-financial-ratios
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: analyzing-earnings-quality
+  name_zh: 盈利质量审查
+  category: finance
+  tags: [盈利质量, EBITDA, 尽调]
+  summary_zh: 审查QoE与调整后EBITDA的加回项和应计信号，信息整理非投资建议。
+  repo: CaseMark/skills
+  skill_path: skills/finance/analyzing-earnings-quality
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: enterprise-b2b-sales-master
+  name_zh: B2B大客户销售大师
+  category: business
+  tags: [大客户销售, SPIN, MEDDPICC]
+  summary_zh: 企业级复杂销售判断体系：诊断式提问、挑战式销售与资格审查纪律。
+  repo: swaylq/master-skill
+  skill_path: prototypes/enterprise-b2b-sales-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: recruiting-headhunting-master
+  name_zh: 招聘与猎头大师
+  category: business
+  tags: [招聘, 猎头, 结构化面试]
+  summary_zh: 把模糊用人需求拆成可证伪画像，用结构化面试招来留得住的人。
+  repo: swaylq/master-skill
+  skill_path: prototypes/recruiting-headhunting-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: monetize-agents-master
+  name_zh: AI Agent赚钱大师
+  category: business
+  tags: [Agent商业化, 独立开发, 副业]
+  summary_zh: 用AI agent做SaaS、工具、咨询与独立产品赚钱的商业化打法。
+  repo: swaylq/master-skill
+  skill_path: prototypes/monetize-agents-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: pricing-strategist
+  name_zh: 定价策略师
+  category: business
+  tags: [定价, 付费意愿, 套餐设计]
+  summary_zh: 在席位、用量、价值与免费增值间选定价模型，给区间而非单点价。
+  repo: alirezarezvani/claude-skills
+  skill_path: commercial/skills/pricing-strategist
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: founder-coach
+  name_zh: 创始人教练
+  category: business
+  tags: [创始人, 授权, 转型]
+  summary_zh: 创始人成瓶颈、难授权或倦怠时，做精力日历审计与盲点梳理。
+  repo: alirezarezvani/claude-skills
+  skill_path: c-level-advisor/skills/founder-coach
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: sales-engineer
+  name_zh: 售前销售工程师
+  category: business
+  tags: [售前, RFP, POC]
+  summary_zh: 售前支持：查RFP覆盖缺口、做竞品功能矩阵、规划并评分POC。
+  repo: alirezarezvani/claude-skills
+  skill_path: business-growth/skills/sales-engineer
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: revenue-operations
+  name_zh: 营收运营RevOps
+  category: business
+  tags: [销售管道, 预测, CAC回收]
+  summary_zh: 检查销售管道覆盖、预测准确度、魔法数字与CAC回收期。
+  repo: alirezarezvani/claude-skills
+  skill_path: business-growth/skills/revenue-operations
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: cold-email
+  name_zh: 冷邮件获客
+  category: marketing
+  tags: [冷邮件, SDR, 外联]
+  summary_zh: 写给未订阅潜客的冷外联与跟进序列，评估长度、个性化与垃圾邮件风险。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/cold-email
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: paid-ads
+  name_zh: 付费广告投放
+  category: marketing
+  tags: [广告投放, ROAS, 再营销]
+  summary_zh: 规划Google、Meta等付费广告结构、定向、出价与预算，测算ROAS。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/paid-ads
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: seo-audit
+  name_zh: SEO审计
+  category: marketing
+  tags: [SEO, 流量诊断, 站内优化]
+  summary_zh: 诊断网站为何没排名：技术SEO、页面问题、元标签与站点健康。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/seo-audit
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: email-sequence
+  name_zh: 邮件培育序列
+  category: marketing
+  tags: [邮件营销, 培育, 召回]
+  summary_zh: 为已订阅用户设计欢迎、引导、培育与召回邮件序列及触发退出。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/email-sequence
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: launch-strategy
+  name_zh: 产品发布策略
+  category: marketing
+  tags: [产品发布, Product Hunt, 候补名单]
+  summary_zh: 规划产品或功能发布：就绪度评分与按渠道分阶段的发布计划。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/launch-strategy
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: social-content
+  name_zh: 社媒内容写作
+  category: marketing
+  tags: [社媒, LinkedIn, 短视频文案]
+  summary_zh: 按各平台钩子、长度与格式写LinkedIn、X、TikTok等社媒帖子。
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/social-content
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: ad-agency-performance-master
+  name_zh: 广告公司绩效大师
+  category: marketing
+  tags: [广告公司, 绩效管理, KPI与OKR]
+  summary_zh: 广告营销外包公司如何做绩效：创意难量化与必须考核间的平衡。
+  repo: swaylq/master-skill
+  skill_path: prototypes/ad-agency-performance-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: steve-chou-dtc-perspective
+  name: steve-chou-mwqhj-perspective
+  name_zh: Steve Chou独立站视角
+  category: ecommerce
+  tags: [独立站, DTC, 跨境电商]
+  summary_zh: 以美国独立站老兵Steve Chou的长期主义框架做DTC与多平台决策。
+  repo: swaylq/master-skill
+  skill_path: prototypes/cross-border-ecommerce-master/output/sub-skills/steve-chou-mwqhj
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: ecommerce-operator-workflows
+  name: Run ecommerce operator skills across marketplace workflows
+  name_zh: 电商运营工作流
+  category: ecommerce
+  tags: [选品, Listing优化, 定价]
+  summary_zh: 纯文本电商运营流程：选品、Listing优化、评价分析、定价与增长规划。
+  repo: agentskillexchange/skills
+  skill_path: skills/run-ecommerce-operator-skills-across-marketplace-workflows
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: amazon-marketplace-research-sorftime
+  name: Run Amazon marketplace research workflows through Sorftime MCP skills
+  name_zh: 亚马逊市场调研
+  category: ecommerce
+  tags: [亚马逊, 选品调研, 关键词]
+  summary_zh: 经MCP数据服务分析亚马逊ASIN、类目、关键词、评价与广告信号。
+  repo: agentskillexchange/skills
+  skill_path: skills/run-amazon-marketplace-research-workflows-through-sorftime-mcp-skills
+  license: MIT
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: shopify-admin-mcp-workflows
+  name: Run Shopify Admin product order customer and inventory workflows through MCP
+  name_zh: Shopify后台运营
+  category: ecommerce
+  tags: [Shopify, 订单库存, MCP]
+  summary_zh: 经MCP操作Shopify后台的商品、订单、客户与库存，需店铺授权。
+  repo: agentskillexchange/skills
+  skill_path: skills/run-shopify-admin-product-order-customer-and-inventory-workflows-through-mcp
+  license: MIT
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: woocommerce-rest-order-manager
+  name: WooCommerce REST Order Manager
+  name_zh: WooCommerce订单管理
+  category: ecommerce
+  tags: [WooCommerce, 订单, 履约]
+  summary_zh: 用REST API查询更新WooCommerce订单、批量改履约状态并导出CSV。
+  repo: agentskillexchange/skills
+  skill_path: skills/woocommerce-rest-order-manager
+  license: MIT
+  chinese: english
+  safety: needs-key
+  added: '2026-12-25'
+- id: ecommerce-retail-conversion-sprint
+  name: playbook-ecommerce-retail-conversion-sprint
+  name_zh: 电商转化冲刺
+  category: ecommerce
+  tags: [详情页, 结账转化, 零售]
+  summary_zh: 修复商品详情页漏损、消除结账摩擦，并以实测提升量验收。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/playbook-ecommerce-retail-conversion-sprint
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: checkout-friction-strip
+  name: conversion-merchandising-checkout-friction-strip
+  name_zh: 结账弃单修复
+  category: ecommerce
+  tags: [弃单分析, 结账优化, 转化]
+  summary_zh: 逐步分析结账弃单，逐字段给出修复方案与可测的挽回率。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/conversion-merchandising-checkout-friction-strip
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: ecommerce-retail-ops-tighten
+  name: playbook-ecommerce-retail-ops-tighten
+  name_zh: 电商零售运营收紧
+  category: ecommerce
+  tags: [爆款库存, 退货分析, 运营]
+  summary_zh: 防止爆款SKU断货，并把退货数据反哺到产品改进。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/playbook-ecommerce-retail-ops-tighten
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: study-camp-education-master
+  name_zh: 研学营地教育大师
+  category: education
+  tags: [研学旅行, 营地教育, 课程设计]
+  summary_zh: 研学与营地教育的课程设计、安全运营、政策合规与商业模式。
+  repo: swaylq/master-skill
+  skill_path: prototypes/study-camp-education-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: senior-education-master
+  name_zh: 银发教育大师
+  category: education
+  tags: [银发教育, 老年大学, 课程]
+  summary_zh: 银发与老年大学教育的行业判断、工具选择与运营工作流。
+  repo: swaylq/master-skill
+  skill_path: prototypes/senior-education-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
+- id: education-lesson-system
+  name: playbook-education-learning-lesson-system
+  name_zh: 课堂节奏系统
+  category: education
+  tags: [备课, 课堂设计, 误解应对]
+  summary_zh: 按注意力节奏规划每节课，并预备学生常见误解的应对。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/playbook-education-learning-lesson-system
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: education-fair-assessment
+  name: playbook-education-learning-fair-assessment
+  name_zh: 公平评估与评分
+  category: education
+  tags: [评分量规, 盲评, 测评]
+  summary_zh: 校准评分量规、实行盲评，并逐轮分析成绩分布保公平。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/playbook-education-learning-fair-assessment
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: instructional-design-lesson-plan
+  name: instructional-design-lesson-plan-craft
+  name_zh: 教学设计教案法
+  category: education
+  tags: [教案, 教学设计, 主动练习]
+  summary_zh: 以好奇开场、讲授与主动练习交替、以提取练习收尾的教案法。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/instructional-design-lesson-plan-craft
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: abstracting-clinical-documentation
+  name_zh: 临床文档摘要提取
+  category: medical
+  tags: [病历摘要, 编码, 信息提取]
+  summary_zh: 从临床记录提取可编码诊断与操作并保留特异性，信息整理非诊疗建议。
+  repo: CaseMark/skills
+  skill_path: skills/med/abstracting-clinical-documentation
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: coordinating-care-transitions
+  name_zh: 出院后照护衔接
+  category: medical
+  tags: [出院随访, 用药清单, 再入院预防]
+  summary_zh: 跟进出院后用药清单核对与再入院预防，信息整理非诊疗建议。
+  repo: CaseMark/skills
+  skill_path: skills/med/coordinating-care-transitions
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: auditing-coding-accuracy
+  name_zh: 医疗编码准确性审计
+  category: medical
+  tags: [编码审计, 合规, CMS]
+  summary_zh: 按OIG与CMS文档要求审查医疗编码准确性，信息整理非诊疗建议。
+  repo: CaseMark/skills
+  skill_path: skills/med/auditing-coding-accuracy
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: documenting-telemedicine-visits
+  name_zh: 远程医疗记录规范
+  category: medical
+  tags: [远程医疗, 病历记录, 随访]
+  summary_zh: 规范记录远程就诊方式、临床局限与随访计划，信息整理非诊疗建议。
+  repo: CaseMark/skills
+  skill_path: skills/med/documenting-telemedicine-visits
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: legal-case-chronology
+  name: case-chronology
+  name_zh: 案件时间线整理
+  category: legal
+  tags: [案件年表, 时间线, 案情摘要]
+  summary_zh: 把法律事项整理成带日期、来源与缺口分析的时间线，信息整理非法律建议。
+  repo: CaseMark/skills
+  skill_path: skills/legal/case-chronology
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: case-intake-fact-memo
+  name: case-intake-initial-fact-memo
+  name_zh: 接案事实备忘录
+  category: legal
+  tags: [接案, 事实备忘, 文件提取]
+  summary_zh: 从初次咨询与文件提取可核实事实成结构化备忘，信息整理非法律建议。
+  repo: CaseMark/skills
+  skill_path: skills/legal/case-intake-initial-fact-memo
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: bulk-legal-document-extraction
+  name: bulk-document-extraction-review
+  name_zh: 法律文件批量提取
+  category: legal
+  tags: [文件审查, 尽调, 结构化提取]
+  summary_zh: 批量从合同等法律文件提取条款、日期、义务与风险成表，信息整理非法律建议。
+  repo: CaseMark/skills
+  skill_path: skills/legal/bulk-document-extraction-review
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: board-meeting-summary
+  name_zh: 董事会会议摘要
+  category: legal
+  tags: [董事会, 会议纪要, 公司治理]
+  summary_zh: 结构化摘要董事会出席、利益冲突与决议票数，信息整理非法律建议。
+  repo: CaseMark/skills
+  skill_path: skills/legal/board-meeting-summary
+  license: Apache-2.0
+  chinese: english
+  safety: high-risk
+  added: '2026-12-25'
+- id: format-citations-bibliographies
+  name: Format citations and bibliographies from DOIs, URLs, BibTeX, and CFF before publishing
+  name_zh: 引用与参考文献格式化
+  category: research
+  tags: [引用格式, BibTeX, DOI]
+  summary_zh: 用Citation.js把DOI、URL、BibTeX等原始引用规范成投稿格式。
+  repo: agentskillexchange/skills
+  skill_path: skills/format-citations-and-bibliographies-from-dois-urls-bibtex-and-cff-before-publishing
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: pubmed-literature-mining
+  name: PubMed Literature Mining Agent
+  name_zh: PubMed文献挖掘
+  category: research
+  tags: [PubMed, 生物医学文献, MeSH]
+  summary_zh: 经NCBI接口检索PubMed文献，提取MeSH词、引用网络与全文链接。
+  repo: agentskillexchange/skills
+  skill_path: skills/pubmed-literature-mining-agent
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: arxiv-paper-search-mcp
+  name: Search and analyze arXiv papers through MCP workflows
+  name_zh: arXiv论文检索分析
+  category: research
+  tags: [arXiv, 文献综述, MCP]
+  summary_zh: 经MCP检索下载arXiv论文并本地存储，支撑有据的文献综述。
+  repo: agentskillexchange/skills
+  skill_path: skills/search-and-analyze-arxiv-papers-through-mcp-workflows
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: nature-academic-literature-search
+  name: Run source-audited academic literature searches with Nature Academic Search
+  name_zh: 多源学术文献检索
+  category: research
+  tags: [文献检索, 去重核验, 导出]
+  summary_zh: 跨多个学术来源规划、去重、核验并导出可审计的文献检索。
+  repo: agentskillexchange/skills
+  skill_path: skills/run-source-audited-academic-literature-searches-with-nature-academic-search
+  license: MIT
+  chinese: english
+  safety: needs-network
+  added: '2026-12-25'
+- id: paper-reproduction-protocol
+  name: experimentation-rigor-paper-reproduction-protocol
+  name_zh: 论文复现协议
+  category: research
+  tags: [论文复现, 实验严谨, 偏差日志]
+  summary_zh: 从推理复现到完整重训的分阶段复现法，全程记录与原文的偏差。
+  repo: aniruddhaadak80/skills
+  skill_path: skills/experimentation-rigor-paper-reproduction-protocol
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: partnerships-architect
+  name_zh: 渠道合作架构师
+  category: business
+  tags: [渠道合作, 分销, 联合GTM]
+  summary_zh: 判断该不该签渠道伙伴、定层级与分成，规划联合获客打法
+  repo: alirezarezvani/claude-skills
+  skill_path: commercial/skills/partnerships-architect
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: ad-creative
+  name_zh: 广告文案生成与校验
+  category: marketing
+  tags: [广告文案, 投放, 批量变体]
+  summary_zh: 批量生成搜索与社媒广告文案，并逐条校验字数限制与平台政策
+  repo: alirezarezvani/claude-skills
+  skill_path: marketing-skill/skills/ad-creative
+  license: MIT
+  chinese: english
+  safety: with-scripts
+  added: '2026-12-25'
+- id: loyalty-program-design
+  name: loyalty-design-loyalty-program-basics
+  name_zh: 会员忠诚度计划设计
+  category: ecommerce
+  tags: [会员, 复购, 积分]
+  summary_zh: 设计赚分与兑换平衡的会员计划，超越打折卡套路并管控积分负债
+  repo: aniruddhaadak80/skills
+  skill_path: skills/loyalty-design-loyalty-program-basics
+  license: MIT
+  chinese: english
+  safety: prompt-only
+  added: '2026-12-25'
+- id: education-saas-master
+  name_zh: 教育SaaS大师
+  category: education
+  tags: [教育SaaS, 招生, 排课, 中文原生]
+  summary_zh: 教育SaaS的行业思维、工具选型与招生排课工作流中文方法论
+  repo: swaylq/master-skill
+  skill_path: prototypes/education-saas-master/output
+  license: MIT
+  chinese: native
+  safety: prompt-only
+  added: '2026-12-25'
