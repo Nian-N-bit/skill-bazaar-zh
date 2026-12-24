@@ -1,0 +1,4 @@
+name: "mobile-web-game-landscape"
+title: "Mobile Web Game Landscape"
+description: "Build phone landscape mode for browser games and game spaces with CSS rotation instead of system fullscreen, so tapping landscape never freezes play. Use whenever a web game needs phone landscape or touch controls."
+category: "Creation"
