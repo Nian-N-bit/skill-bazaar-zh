@@ -1,0 +1,4 @@
+name: "document-claim-verification"
+title: "Verify Document Claims"
+description: "Verify claims about a document the user supplied against its full text and scope layers before reporting contradictions, so layered plans are not misread as conflicting. Use when analysing or reviewing a user plan, spec or draft, and when relaying another model's analysis of one."
+category: "Work and knowledge"
